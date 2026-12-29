@@ -130,7 +130,7 @@ function sectionHTML(ctx,section){
    h+='<h3>أهداف التعلم</h3><ul class="tight"><li>أن تفهم المفاهيم الأساسية في «'+esc(topic)+'» وتشرحها بأسلوبك.</li><li>أن تطبّق ما تعلمته في أمثلة وتدريبات متنوعة.</li><li>أن تربط الدرس بحياتك وبما درسته في الوحدات السابقة.</li></ul>';
    h+='<h3>الأفكار الرئيسية</h3><ol class="tight">'+ideas.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ol>';
    h+='<h3>مثال محلول خطوة خطوة</h3><div class="q"><div class="qt">'+esc(ex.q)+'</div><ol class="tight">'+ex.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol></div>';
-   h+='<div class="note"><b>تنبيه للطالب والأستاذ:</b> هذا شرح مساعد أصيل يلخّص محاور الوحدة ويهيّئ للفهم، ولا يغني عن نص الكتاب المدرسي وتدريباته. اقرأ الدرس في كتابك ثم عد إلى هذا الشرح للمراجعة والتثبيت.</div>';
+   h+='<div class="note"><b>تنبيه للطالب والأستاذ:</b> هذا شرح مساعد أصيل يلخّص محاور الوحدة ويهيّئ للفهم، ولا يغني عن نص <a class="inlink" href="https://nccd.gov.sy/book" target="_blank" rel="noopener noreferrer">الكتاب المدرسي الرسمي ↗</a> وتدريباته. اقرأ الدرس في كتابك من مصدره الرسمي، أو من <a class="inlink" href="https://sep.edu.sy" target="_blank" rel="noopener noreferrer">منصة المناهج السورية ↗</a>، ثم عد إلى هذا الشرح للمراجعة والتثبيت. المصادر الرسمية هي المرجع عند أي اختلاف.</div>';
    h+='<h3>خلاصة الوحدة</h3><p>أهم ما يجب أن يبقى معك من «'+esc(topic)+'»: المفاهيم الأساسية، القاعدة أو الفكرة المركزية، ومثال واحد محلول تستطيع إعادة حله وحدك. إذا قدرت على شرح الوحدة لزميلك دون النظر إلى الكتاب، فقد أتقنتها.</p>';
    return h;
  }
@@ -155,8 +155,27 @@ function sectionHTML(ctx,section){
    var marks=(i===eq.length-1)?(total-per*(eq.length-1)):per;
    h3+='<div class="q"><span class="marks">'+marks+' علامة</span><div class="qt">السؤال '+(i+1)+': '+esc(item.q)+'</div><button class="btn alt" data-sol="sol-exam-'+i+'">إظهار الحل وسلّم التصحيح</button><div class="sol" id="sol-exam-'+i+'"><span class="st">الحل النموذجي:</span> '+esc(item.s)+'<br><span class="st">سلّم التصحيح:</span> تُوزع علامات هذا السؤال ('+marks+') على عناصر الإجابة بالتساوي تقريبًا، ويُخصم جزء من العلامة عند نقص عنصر أو خطأ في خطوة، ولا يُخصم مرتين عن الخطأ نفسه.</div></div>';
  });
- h3+='<div class="note">نموذج تدريبي مساعد على نمط أسئلة الوحدة، وليس ورقة امتحان رسمية. توزيع العلامات تقريبي للتدريب والمراجعة الذاتية.</div>';
+ h3+='<div class="note">نموذج تدريبي مساعد على نمط أسئلة الوحدة، وليس ورقة امتحان رسمية. توزيع العلامات تقريبي للتدريب والمراجعة الذاتية، والمرجع المعتمد هو <a class="inlink" href="https://nccd.gov.sy/book" target="_blank" rel="noopener noreferrer">الكتاب المدرسي الرسمي ↗</a> وتعليمات <a class="inlink" href="https://moed.gov.sy" target="_blank" rel="noopener noreferrer">وزارة التربية والتعليم ↗</a>.</div>';
  return h3;
+}
+
+
+/* روابط للاستزادة — مصادر المنهاج السوري */
+var RESOURCE_LINKS=[
+ {name:'منصة المناهج السورية (المنصة التربوية السورية)',url:'https://sep.edu.sy',icon:'🏫',official:true,desc:'المنصة التربوية السورية الرسمية: الكتب والدروس والوسائط التعليمية لكل الصفوف.'},
+ {name:'المركز الوطني لتطوير المناهج — الكتب',url:'https://nccd.gov.sy/book',icon:'📚',official:true,desc:'الكتب المدرسية بصيغتها الرسمية من المركز الوطني لتطوير المناهج التربوية.'},
+ {name:'المناهج المدرسية — وزارة التربية',url:'https://curricula.moed.gov.sy',icon:'🗂️',official:true,desc:'بوابة المناهج المدرسية لدى وزارة التربية: المناهج المعتمدة وتحديثاتها.'},
+ {name:'موقع وزارة التربية والتعليم',url:'https://moed.gov.sy',icon:'🏛️',official:true,desc:'الموقع الرسمي لوزارة التربية والتعليم: القرارات والتعليمات والمواعيد الامتحانية.'},
+ {name:'المكتبة الرقمية للمنهاج السوري (تلغرام)',url:'https://t.me/sepeducation',icon:'✈️',official:false,desc:'قناة تلغرام تجمع كتب المنهاج السوري وملفاته للتنزيل والمتابعة.'},
+ {name:'منهاج سورية (كتب ودروس فيديو)',url:'https://manhajsyria.com/learn',icon:'🎬',official:false,desc:'كتب المنهاج السوري ودروس فيديو مساعدة مرتبة بحسب الصف والمادة.'}
+];
+function linksHTML(){
+ var h='<h2>🔗 روابط للاستزادة</h2><p class="lead">روابط خارجية تفتح في نافذة جديدة لتصل إلى كتب المنهاج السوري ودروسه من مصادرها. الروابط الرسمية هي المرجع الأول دائمًا، وهذا التطبيق معين مساعد بجانبها لا بديل عنها.</p><div class="grid links">';
+ RESOURCE_LINKS.forEach(function(l){
+   h+='<a class="card linkcard" href="'+l.url+'" target="_blank" rel="noopener noreferrer"><span class="ic">'+l.icon+'</span><span class="t">'+esc(l.name)+'</span><span class="d">'+esc(l.desc)+'</span>'+(l.official?'<span class="badge">رسمي</span>':'<span class="badge alt">مساعد</span>')+'<span class="ext">فتح الرابط ↗</span></a>';
+ });
+ h+='</div><div class="note"><b>تنبيه:</b> عند أي اختلاف بين شرح هذا التطبيق والمصادر الرسمية، فالمعتمد هو <a class="inlink" href="https://nccd.gov.sy/book" target="_blank" rel="noopener noreferrer">الكتاب المدرسي الرسمي ↗</a> والروابط الرسمية أعلاه (منصة المناهج السورية، المركز الوطني لتطوير المناهج، ووزارة التربية).</div>';
+ return h;
 }
 
 /* الواجهة والتنقل */
@@ -268,7 +287,8 @@ function render(){
      });
      h+='</div>';
    });
-   h+='<div class="note">المحتوى هنا شرح مساعد أصيل يلخّص محاور الوحدات ويدرّبك على نمط الأسئلة، ولا ينقل نصوص الكتب حرفيًا. كتابك المدرسي هو المرجع الأول دائمًا.</div>';
+   h+='<div class="note">المحتوى هنا شرح مساعد أصيل يلخّص محاور الوحدات ويدرّبك على نمط الأسئلة، ولا ينقل نصوص الكتب حرفيًا. <a class="inlink" href="https://nccd.gov.sy/book" target="_blank" rel="noopener noreferrer">الكتاب المدرسي الرسمي ↗</a> من مصادره الرسمية هو المرجع الأول دائمًا، وروابط الاستزادة أدناه توصلك إليه.</div>';
+   h+=linksHTML();
  }
  else if(S.view==='branch'){
    h+=backBtn()+'<h1>'+esc(gradeName(S.grade))+'</h1><p class="lead">اختر الفرع:</p><div class="grid">';
@@ -286,6 +306,7 @@ function render(){
      h+='<button class="card" data-subject="'+sub.key+'"><span class="ic">'+sub.icon+'</span><span class="t">'+esc(sub.name)+'</span><span class="badge">6 وحدات</span></button>';
    });
    h+='</div>';
+   h+=linksHTML();
  }
  else if(S.view==='units'){
    var c0=ctxOf({grade:S.grade,branch:S.branch,sem:S.sem,subjectKey:S.subjectKey,unitIdx:0});
@@ -295,6 +316,7 @@ function render(){
      h+='<button class="card" data-openunit="'+esc(unitKey(o))+'"><span class="fav" data-fav="'+esc(unitKey(o))+'" title="المفضلة">'+(isFav(o)?'⭐':'☆')+'</span><span class="t">'+esc(u.title)+'</span><span class="d">شرح · حل تدريبات · نموذج امتحاني · تدريبات إضافية</span></button>';
    });
    h+='</div>';
+   h+=linksHTML();
  }
  else if(S.view==='unit'){
    var c=ctxOf(S);
@@ -305,6 +327,7 @@ function render(){
      h+='<button class="card" data-section="'+sec.key+'"><span class="ic">'+sec.icon+'</span><span class="t">'+esc(sec.name)+'</span><span class="d">'+esc(sec.desc)+'</span></button>';
    });
    h+='</div>';
+   h+=linksHTML();
  }
  else if(S.view==='section'){
    var c3=ctxOf(S);
@@ -312,6 +335,7 @@ function render(){
    h+=backBtn()+'<h1>'+esc(sec2?sec2.name:'')+'</h1>';
    h+='<p><button class="btn alt" id="printBtn">🖨️ طباعة</button><button class="btn alt" id="downloadBtn">⬇️ تنزيل الدرس كنص</button><button class="btn alt" id="favToggle">'+(isFav(S)?'⭐ في المفضلة — إزالة':'☆ أضف إلى المفضلة')+'</button></p>';
    h+='<div class="panel" id="lessonPanel">'+sectionHTML(c3,S.section)+'</div>';
+   h+=linksHTML();
  }
  else if(S.view==='favs'){
    var f=favs();
@@ -375,6 +399,6 @@ function bind(){
    if(t){var open=t.classList.toggle('open');e.textContent=open?'إخفاء الحل':(S.section==='exam'?'إظهار الحل وسلّم التصحيح':'إظهار الحل');}
  });});
 }
-window.__VT={GRADES:GRADES,subjectsFor:subjectsFor,unitsFor:unitsFor,sectionHTML:sectionHTML,ctxOf:ctxOf,doSearch:doSearch,searchIndex:searchIndex,SECTIONS:SECTIONS,getState:function(){return clone(S);}};
+window.__VT={GRADES:GRADES,subjectsFor:subjectsFor,unitsFor:unitsFor,sectionHTML:sectionHTML,ctxOf:ctxOf,doSearch:doSearch,searchIndex:searchIndex,SECTIONS:SECTIONS,RESOURCE_LINKS:RESOURCE_LINKS,linksHTML:linksHTML,getState:function(){return clone(S);}};
 render();
 })();

@@ -58,3 +58,12 @@ body.dark .note{background:#33301c;color:#f0e2b0;border-color:#6b5f2a}
 .kv span{background:var(--soft);border-radius:11px;padding:5px 14px;font-weight:700}
 @media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}h1{font-size:1.4em}}
 @media print{#topbar,#crumbs,.backbtn,.btn,.fav,.searchbox,.foot{display:none!important}body{background:#fff;color:#000;font-size:16px}main{max-width:none}.panel,.q{border-color:#999}.sol{display:block}}
+
+.linkcard{display:block;text-decoration:none}
+.linkcard .ext{display:block;margin-top:10px;color:var(--brand);font-weight:800;font-size:.9em}
+.linkcard .badge.alt{background:#fdf0d5;color:#8a5a00}
+body.dark .linkcard .badge.alt{background:#3a2f14;color:#f2c96b}
+@media print{.links{display:none!important}}
+
+.inlink{color:var(--brand);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.foot a{color:var(--brand);font-weight:700}
