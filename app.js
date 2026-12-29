@@ -106,6 +106,10 @@ function sourceBoxHTML(ctx,section){
  if(direct)h+='<a class="inlink" href="'+direct+'" target="_blank" rel="noopener noreferrer">فتح الكتاب الرسمي PDF مباشرة ↗</a> · ';
  h+='<a class="inlink" href="'+page+'" target="_blank" rel="noopener noreferrer">صفحة كتب هذا الصف الرسمية ↗</a>';
  h+='<br>دروس مساعدة بالفيديو: <a class="inlink" href="https://manhajsyria.com/learn" target="_blank" rel="noopener noreferrer">منهاج سورية ↗</a>';
+ h+='<br><b>مصادر مساعدة للحلول والنماذج</b> <span class="badge alt">مساعد</span> (غير رسمية، للاستزادة فقط): <a class="inlink" href="https://afedne.com" target="_blank" rel="noopener noreferrer">منصة أفدني التعليمية ↗</a> · <a class="inlink" href="https://t.me/SyriaAfedne" target="_blank" rel="noopener noreferrer">قناة أفدني تلغرام ↗</a> · <a class="inlink" href="https://emtihani.promptjicode.com/" target="_blank" rel="noopener noreferrer">امتحاني: أسئلة مع الشرح ↗</a> · <a class="inlink" href="https://play.google.com/store/apps/details?id=com.nakhtusyria" target="_blank" rel="noopener noreferrer">تطبيق كتب وحلول المنهاج السوري ↗</a>';
+ if(ctx.grade===12){
+   h+='<br><b>لطلاب البكالوريا</b> <span class="badge alt">مساعد</span>: <a class="inlink" href="https://www.basita123.com/textbooks" target="_blank" rel="noopener noreferrer">بسيطة: كتب البكالوريا PDF بروابط مباشرة ↗</a> · <a class="inlink" href="https://www.basita123.com/links" target="_blank" rel="noopener noreferrer">بسيطة: روابط مفيدة لطلاب البكالوريا ↗</a>';
+ }
  if(section==='exam'){
    h+='<br><b>أين تجد النماذج والأسئلة الرسمية؟</b> تعليمات الامتحانات والمواعيد والنماذج الرسمية تصدر عن <a class="inlink" href="https://moed.gov.sy" target="_blank" rel="noopener noreferrer">وزارة التربية والتعليم ↗</a>، وكتابك الرسمي المرتبط أعلاه هو مرجع أسئلة الوحدة وتدريباتها. هذا النموذج تدريبي على نمط امتحانات المنهاج السوري (أنماط أسئلة المادة وتوزيع علامات المرحلة)، وليس ورقة رسمية.';
  }else{
@@ -259,10 +263,17 @@ var RESOURCE_LINKS=[
  {name:'المناهج المدرسية — وزارة التربية',url:'https://curricula.moed.gov.sy',icon:'🗂️',official:true,desc:'بوابة المناهج المدرسية لدى وزارة التربية: المناهج المعتمدة وتحديثاتها.'},
  {name:'موقع وزارة التربية والتعليم',url:'https://moed.gov.sy',icon:'🏛️',official:true,desc:'الموقع الرسمي لوزارة التربية والتعليم: القرارات والتعليمات والمواعيد الامتحانية.'},
  {name:'المكتبة الرقمية للمنهاج السوري (تلغرام)',url:'https://t.me/sepeducation',icon:'✈️',official:false,desc:'قناة تلغرام تجمع كتب المنهاج السوري وملفاته للتنزيل والمتابعة.'},
- {name:'منهاج سورية (كتب ودروس فيديو)',url:'https://manhajsyria.com/learn',icon:'🎬',official:false,desc:'كتب المنهاج السوري ودروس فيديو مساعدة مرتبة بحسب الصف والمادة.'}
+ {name:'منهاج سورية (كتب ودروس فيديو)',url:'https://manhajsyria.com/learn',icon:'🎬',official:false,desc:'كتب المنهاج السوري ودروس فيديو مساعدة مرتبة بحسب الصف والمادة.'},
+ {name:'منصة أفدني التعليمية',url:'https://afedne.com',icon:'🎓',official:false,desc:'منصة تعليمية مساعدة: كتب وحلول ونماذج امتحانية وأدلة معلم لكل الصفوف في المنهاج السوري.'},
+ {name:'قناة أفدني على تلغرام',url:'https://t.me/SyriaAfedne',icon:'✈️',official:false,desc:'قناة «مناهج سورية التعليمية - أفدني»: كتب وأدلة ونماذج امتحانات وسلالم تصحيح وحلول.'},
+ {name:'بسيطة — كتب البكالوريا PDF',url:'https://www.basita123.com/textbooks',icon:'📕',official:false,desc:'بسيطة المنصة التعليمية: روابط مباشرة لكتب الثالث الثانوي العلمي والأدبي PDF مع حجم كل ملف.'},
+ {name:'بسيطة — روابط مفيدة للبكالوريا',url:'https://www.basita123.com/links',icon:'🔗',official:false,desc:'روابط مفيدة لطلاب البكالوريا في سوريا: الكتب والقرارات والامتحانات من مصادرها الرسمية.'},
+ {name:'تطبيق كتب وحلول المنهاج السوري (أندرويد)',url:'https://play.google.com/store/apps/details?id=com.nakhtusyria',icon:'📱',official:false,desc:'تطبيق أندرويد مساعد غير حكومي: كتب الصفوف 1–12 وحلول التمارين خطوة خطوة وأسئلة دورات التاسع والبكالوريا، يعمل دون إنترنت.'},
+ {name:'امتحاني — أسئلة المنهاج السوري مع الشرح',url:'https://emtihani.promptjicode.com/',icon:'📝',official:false,desc:'منصة مساعدة مجانية: أسئلة على كتب المنهاج السوري مع الحلول والشروحات وأرقام الصفحات وامتحانات تدريبية (حاليًا السابع حتى البكالوريا).'},
+ {name:'موقع تطبيق كتب وحلول المنهاج السوري',url:'https://ktbsyria.com/',icon:'💡',official:false,desc:'صفحة تعريف بتطبيق كتب وحلول المنهاج السوري: حلول التمارين والإعراب وأسئلة الدورات لكل الصفوف دون إنترنت.'}
 ];
 function linksHTML(){
- var h='<h2>🔗 روابط للاستزادة</h2><p class="lead">روابط خارجية تفتح في نافذة جديدة لتصل إلى كتب المنهاج السوري ودروسه من مصادرها. الروابط الرسمية هي المرجع الأول دائمًا، وهذا التطبيق معين مساعد بجانبها لا بديل عنها.</p><div class="grid links">';
+ var h='<h2>🔗 روابط للاستزادة</h2><p class="lead">روابط خارجية تفتح في نافذة جديدة لتصل إلى كتب المنهاج السوري ودروسه وحلوله ونماذجه. الروابط بشارة «رسمي» هي المرجع الأول دائمًا، والروابط بشارة «مساعد» منصات ومنتديات تعليمية غير رسمية للاستزادة والحلول والنماذج، وهذا التطبيق معين مساعد بجانبها لا بديل عنها.</p><div class="grid links">';
  RESOURCE_LINKS.forEach(function(l){
    h+='<a class="card linkcard" href="'+l.url+'" target="_blank" rel="noopener noreferrer"><span class="ic">'+l.icon+'</span><span class="t">'+esc(l.name)+'</span><span class="d">'+esc(l.desc)+'</span>'+(l.official?'<span class="badge">رسمي</span>':'<span class="badge alt">مساعد</span>')+'<span class="ext">فتح الرابط ↗</span></a>';
  });
