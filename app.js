@@ -1,0 +1,380 @@
+/* الأستاذ الافتراضي — المنهاج السوري
+   محتوى تعليمي مساعد أصيل مولّد من قوالب بحسب المادة والصف.
+   لا ينقل نصوص الكتب حرفيًا، وعناوين الوحدات موضوعية عامة. */
+(function(){
+'use strict';
+var GRADES=[];
+for(var g=1;g<=12;g++){GRADES.push(g);}
+function stageOf(g){return g<=6?'ابتدائي':(g<=9?'إعدادي':'ثانوي');}
+function gradeName(g){var n=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','الأول الثانوي','الثاني الثانوي','الثالث الثانوي'];return g<=9?('الصف '+n[g]+' '+stageOf(g)):('الصف '+n[g]);}
+
+/* كتالوج المواد: النوع يحدد قالب المحتوى، والموضوعات محاور عامة للوحدات */
+var CATALOG={
+ arabic:{name:'اللغة العربية',icon:'📖',type:'arabic',topics:['القراءة والفهم','النحو: الجملة وأركانها','الإملاء والخط','النصوص الأدبية والشعر','التعبير الكتابي','القواعد: الأفعال والأسماء','القراءة الجهرية والتذوق','النحو: الإعراب والبناء','البلاغة والصور البيانية','النصوص: القصة والمسرحية','التعبير الشفهي والمناقشة','مراجعة وتدريبات شاملة']},
+ math:{name:'الرياضيات',icon:'➗',type:'math',topics:['الأعداد والعمليات عليها','الكسور والأعداد العشرية','الهندسة: الأشكال والزوايا','المعادلات والمتراجحات','النسبة والتناسب والنسبة المئوية','الجبر: الحدوديات والتحليل','الهندسة: المثلثات والدائرة','الدوال والتمثيل البياني','الإحصاء والاحتمالات','المتتاليات والمتسلسلات','الهندسة التحليلية والمتجهات','التفاضل والتكامل: مدخل وتطبيقات']},
+ science:{name:'العلوم',icon:'🔬',type:'sci',topics:['جسم الإنسان وأجهزته','النباتات والحيوانات','المادة وحالاتها','الطاقة وأشكالها','الأرض والفضاء','البيئة والمحافظة عليها','الضوء والصوت','الكهرباء والمغناطيسية','الغذاء والصحة','الماء والهواء','القوى والحركة','الاختراعات والتقنية']},
+ physics:{name:'الفيزياء',icon:'⚛️',type:'sci',topics:['القياس والوحدات','الحركة والقوى','الطاقة والشغل','الكهرباء الساكنة والتيار','المغناطيسية والحث','الضوء والبصريات','الموجات والصوت','الحرارة والديناميكا الحرارية','الميكانيك: الاندفاع والتصادم','الفيزياء الحديثة','الإلكترونيات','مسائل شاملة وتطبيقات']},
+ chemistry:{name:'الكيمياء',icon:'🧪',type:'sci',topics:['بنية الذرة والجدول الدوري','الروابط الكيميائية','المعادلات والتفاعلات','الأحماض والأسس والأملاح','المحاليل والتراكيز','الكيمياء العضوية: مدخل','الهيدروكربونات ومشتقاتها','التوازن الكيميائي','الأكسدة والإرجاع','الكيمياء التحليلية','الصناعات الكيميائية','مسائل شاملة وتطبيقات']},
+ biology:{name:'الأحياء',icon:'🧬',type:'sci',topics:['الخلية وبنيتها','الأنسجة والأعضاء','الوراثة والجينات','الجهاز العصبي والحواس','الجهاز الهضمي والتغذية','الجهاز التنفسي والدوراني','التكاثر والنمو','البيئة والتوازن الحيوي','المناعة والأمراض','التطور والتنوع الحيوي','التقنية الحيوية','مراجعة شاملة']},
+ english:{name:'اللغة الإنكليزية',icon:'🇬🇧',type:'lang',topics:['Greetings and Introductions — التحيات والتعارف','Family and Home — العائلة والبيت','School Life — الحياة المدرسية','Daily Routines — الروتين اليومي','Food and Health — الطعام والصحة','Weather and Seasons — الطقس والفصول','Travel and Places — السفر والأماكن','Jobs and Future — المهن والمستقبل','Environment — البيئة','Technology — التقنية','Stories and Reading — قصص وقراءة','Grammar Review — مراجعة القواعد']},
+ french:{name:'اللغة الفرنسية / الروسية',icon:'🌍',type:'lang',topics:['التحيات والتعارف','العائلة والأصدقاء','المدرسة والصف','الأيام والفصول','الطعام والتسوق','البيت والمدينة','الطبيعة والطقس','الهوايات والرياضة','السفر والمواصلات','المهن والمستقبل','قصص وقراءة','مراجعة القواعد والمفردات']},
+ social:{name:'الدراسات الاجتماعية',icon:'🗺️',type:'social',topics:['وطني سوريا: الأرض والسكان','الحضارات القديمة في سوريا','الخرائط والاتجاهات','الموارد الطبيعية','المدن والمحافظات السورية','التاريخ العربي الإسلامي','الجغرافيا الطبيعية','الاقتصاد والمهن','التراث والعادات','الوطن العربي','العالم من حولنا','المواطنة والمجتمع']},
+ history:{name:'التاريخ',icon:'🏛️',type:'social',topics:['الحضارات القديمة','سوريا عبر العصور','العصور الوسطى','الدولة العربية الإسلامية','العصر الحديث وبداياته','الحربان العالميتان','الاستقلال وبناء الدولة','القضية الفلسطينية','العالم المعاصر','شخصيات تاريخية','مصادر التاريخ ودراستها','مراجعة شاملة']},
+ geography:{name:'الجغرافيا',icon:'🌐',type:'social',topics:['الأرض وخرائطها','المناخ وعناصره','التضاريس والمياه','السكان والعمران','الموارد والطاقة','الزراعة والصناعة','التجارة والنقل','سوريا: جغرافيا طبيعية','سوريا: جغرافيا بشرية واقتصادية','الوطن العربي','قارات العالم','البيئة والمشكلات العالمية']},
+ philosophy:{name:'الفلسفة',icon:'🧠',type:'social',topics:['مدخل إلى الفلسفة','نظرية المعرفة','المنطق وأقسامه','الأخلاق والقيم','الفلسفة اليونانية','الفلسفة العربية الإسلامية','الفلسفة الحديثة','علم النفس: مدخل','الشخصية والسلوك','علم الاجتماع','الفكر المعاصر','مراجعة شاملة']},
+ religion:{name:'التربية الدينية',icon:'🕊️',type:'religion',topics:['الإيمان بالله','العبادات وأحكامها','السيرة النبوية / حياة السيد المسيح','الأخلاق والقيم','القصص والعبر','الأسرة والمجتمع','الصدق والأمانة','الرحمة والتسامح','حب الوطن وخدمة الناس','الصلاة والدعاء','المناسبات الدينية','مراجعة شاملة']},
+ info:{name:'المعلوماتية',icon:'💻',type:'info',topics:['الحاسوب ومكوناته','أنظمة التشغيل والملفات','معالجة النصوص','الجداول الإلكترونية','العروض التقديمية','الإنترنت والبحث الآمن','البرمجة: مفاهيم أساسية','الخوارزميات والمخططات','قواعد البيانات','الشبكات والاتصالات','الأمن الرقمي','مشاريع تطبيقية']},
+ national:{name:'التربية الوطنية',icon:'🇸🇾',type:'social',topics:['الوطن والمواطنة','الدستور والقوانين','مؤسسات الدولة','الحقوق والواجبات','الوحدة الوطنية','التراث والهوية','المشاركة المجتمعية','البيئة والتنمية','الأمن والسلامة','العمل التطوعي','سوريا والعالم','مراجعة شاملة']},
+ art:{name:'التربية الفنية والموسيقية',icon:'🎨',type:'art',topics:['الألوان وخلطها','الرسم من الطبيعة','الزخرفة العربية','الأشغال اليدوية','الإيقاع والمقامات','الغناء الجماعي','التراث الفني السوري','التشكيل بالخامات','الخط العربي','المسرح المدرسي','الآلات الموسيقية','معرض الأعمال']},
+ sport:{name:'التربية الرياضية',icon:'⚽',type:'art',topics:['اللياقة البدنية','ألعاب القوى','كرة القدم','كرة السلة','الجمباز','الألعاب الشعبية','الصحة والغذاء الرياضي','الروح الرياضية','السباحة والسلامة','تمارين الإحماء والإطالة','بطولات مدرسية','مراجعة وتقويم']}
+};
+function subjectsFor(grade,branch){
+ var keys;
+ if(grade<=3)keys=['arabic','math','science','english','religion','art','sport'];
+ else if(grade<=6)keys=['arabic','math','science','english','social','religion','info','art','sport'];
+ else if(grade<=9)keys=['arabic','math','physics','chemistry','biology','english','french','social','religion','info','art'];
+ else if(branch==='أدبي')keys=['arabic','philosophy','history','geography','english','french','math','religion','info','national'];
+ else keys=['math','physics','chemistry','biology','arabic','english','french','religion','info','national'];
+ return keys.map(function(k){return {key:k,name:CATALOG[k].name,icon:CATALOG[k].icon,type:CATALOG[k].type};});
+}
+var UNIT_WORDS=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة'];
+function unitsFor(grade,branch,sem,subjKey){
+ var cat=CATALOG[subjKey];if(!cat)return [];
+ var base=(sem===1?0:6);
+ var shift=(grade-1)%3; /* تنويع بسيط بحسب الصف */
+ var out=[];
+ for(var i=0;i<6;i++){
+   var topic=cat.topics[(base+i+shift)%12];
+   out.push({idx:i,title:'الوحدة '+UNIT_WORDS[i]+': '+topic,topic:topic});
+ }
+ return out;
+}
+
+/* مولّد محتوى تعليمي أصيل بحسب نوع المادة */
+function seedNum(grade,sem,unitIdx,salt){var x=(grade*37+sem*17+unitIdx*13+salt*7)%89;return x;}
+function levelWord(grade){return grade<=6?'بأسلوب بسيط قريب من عمرك، مع أمثلة من البيت والمدرسة':(grade<=9?'بأسلوب واضح خطوة خطوة، مع ربط بما درسته قبلًا':'بأسلوب معمّق يهيّئك للامتحان، مع تنبيه إلى مواضع الأسئلة المتوقعة');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function ideasFor(type,topic){
+ var m={
+ math:['تعريف المفاهيم الأساسية في «'+topic+'» بلغة بسيطة قبل أي قانون.','القوانين والقواعد مرتبة: متى نستعمل كل قاعدة، وما شروطها.','أمثلة محلولة خطوة خطوة مع تعليل كل خطوة، لا قفز فوق المراحل.','الأخطاء الشائعة في هذا الدرس وكيف تتجنبها في الامتحان.'],
+ sci:['المفاهيم والمصطلحات العلمية في «'+topic+'» ومعنى كل مصطلح.','العلاقة بين السبب والنتيجة: لماذا تحدث الظاهرة، وماذا يترتب عليها.','رسوم وتخطيطات وصفية تساعدك على تصور الفكرة وحفظها.','تطبيقات من الحياة اليومية تربط الدرس بواقعك.'],
+ arabic:['قراءة النص قراءة واعية: الفكرة العامة ثم الأفكار الجزئية.','شرح المفردات الصعبة من السياق، واستخراج المعنى المقصود.','القاعدة اللغوية في «'+topic+'» مع أمثلة من النص ومن إنشائك.','تذوق جمال التعبير: الصور والألفاظ المؤثرة وأثرها في المعنى.'],
+ lang:['المفردات الجديدة في «'+topic+'» مع معناها ومثال عليها في جملة.','القاعدة النحوية (Grammar) بصيغة واضحة وأمثلة قصيرة.','مهارات الاستماع والقراءة: كيف تلتقط الفكرة الرئيسة بسرعة.','التحدث والكتابة: جمل جاهزة تستطيع استعمالها وتطويرها.'],
+ social:['الأفكار الرئيسة في «'+topic+'» مرتبة زمنيًا أو مكانيًا.','المصطلحات والمفاهيم الأساسية وتعريف كل منها بدقة.','الربط بين الأحداث والأماكن: الأسباب والنتائج والعلاقات.','خرائط وجداول مقارنة تختصر الحفظ وتثبّت المعلومة.'],
+ religion:['القيم والمعاني الأساسية في «'+topic+'» وربطها بحياتك اليومية.','النصوص المقررة: فهم معناها العام وما ترشد إليه.','مواقف وسلوكيات عملية تجسّد القيمة في البيت والمدرسة والمجتمع.','أسئلة تأمل ومناقشة تنمّي الفهم لا الحفظ وحده.'],
+ info:['المفاهيم الأساسية في «'+topic+'» ومصطلحاتها بالعربية والإنكليزية.','خطوات عملية مرتبة للتطبيق على الحاسوب خطوة خطوة.','أمثلة تطبيقية قصيرة تجربها بنفسك وتتحقق من نتيجتها.','تنبيهات السلامة والأمان الرقمي المرتبطة بالدرس.'],
+ art:['المفاهيم والمهارات الأساسية في «'+topic+'».','خطوات التنفيذ مرتبة من التجهيز حتى اللمسة الأخيرة.','أمثلة وأعمال ملهمة من التراث والبيئة المحلية.','كيف تقيّم عملك وتطوّره في المرة القادمة.']
+ };
+ return m[type]||m.social;
+}
+function exampleFor(ctx){
+ var t=ctx.type,topic=ctx.topic,g=ctx.grade;
+ var a=3+seedNum(g,ctx.sem,ctx.unitIdx,1)%9, b=2+seedNum(g,ctx.sem,ctx.unitIdx,2)%8;
+ if(t==='math'){
+   if(g<=6)return {q:'مثال محلول: اشترت سلمى '+a+' دفاتر، ثمن الدفتر الواحد '+b+' آلاف ليرة. كم دفعت؟',steps:['نحدد العملية: ثمن الكل = عدد الدفاتر × ثمن الدفتر الواحد.','نعوّض: '+a+' × '+b+' = '+(a*b)+'.','الجواب: دفعت سلمى '+(a*b)+' ألف ليرة. تحقق: '+(a*b)+' ÷ '+a+' = '+b+'، صحيح.']};
+   return {q:'مثال محلول: حلّ المعادلة '+a+'س + '+b+' = '+(a*4+b)+' في مجموعة الأعداد الحقيقية.',steps:['ننقل الحد الثابت إلى الطرف الآخر بإشارة مخالفة: '+a+'س = '+(a*4+b)+' − '+b+' = '+(a*4)+'.','نقسم الطرفين على '+a+': س = '+(a*4)+' ÷ '+a+' = 4.','التحقق بالتعويض: '+a+'×4 + '+b+' = '+(a*4+b)+'، وهو الطرف الثاني، فالحل صحيح.']};
+ }
+ if(t==='sci')return {q:'مثال تطبيقي على «'+topic+'»: لاحظ ظاهرة من حياتك اليومية ترتبط بهذا الدرس، ثم فسّرها علميًا.',steps:['صِف ما لاحظته بدقة: ماذا حدث؟ وأين؟ ومتى؟','اربط الملاحظة بالمفهوم العلمي في الدرس واذكر المصطلح الصحيح.','فسّر السبب والنتيجة بجملة علمية قصيرة، ثم اكتب استنتاجك.']};
+ if(t==='arabic')return {q:'مثال تطبيقي: اقرأ فقرة من درس «'+topic+'» ثم استخرج الفكرة الرئيسة ومفردة جديدة واشرح معناها من السياق.',steps:['اقرأ الفقرة قراءة صامتة أولًا لتأخذ الفكرة العامة.','حدد الجملة التي تلخص المعنى، فهي غالبًا الفكرة الرئيسة.','خمّن معنى المفردة من سياقها، ثم تحقق من المعجم أو من شرح المعلم.']};
+ if(t==='lang')return {q:'Worked example — مثال محلول في «'+topic+'»: كوّن جملة صحيحة تستعمل فيها مفردة جديدة من الدرس.',steps:['اختر المفردة واكتب معناها بالعربية.','ضعها في جملة قصيرة من حياتك اليومية، وانتبه لزمن الفعل.','اقرأ الجملة بصوت مرتفع، ثم بدّل كلمة واحدة لتكوّن جملة ثانية.']};
+ if(t==='info')return {q:'مثال تطبيقي على «'+topic+'»: نفّذ المهمة الأساسية في الدرس على الحاسوب ثم احفظ عملك.',steps:['افتح البرنامج المناسب وابدأ ملفًا جديدًا باسم واضح.','نفّذ الخطوات بالترتيب، وتحقق من النتيجة بعد كل خطوة.','احفظ الملف في مجلدك الخاص، ثم أغلق البرنامج بشكل صحيح.']};
+ return {q:'مثال تطبيقي على «'+topic+'»: اربط فكرة الدرس بموقف من حياتك أو من مجتمعك.',steps:['اذكر الفكرة الرئيسة في الدرس بجملة واحدة.','اختر موقفًا واقعيًا يشبهها واشرح وجه الشبه.','اكتب ما تعلمته وكيف ستطبقه عمليًا.']};
+}
+function questionsFor(ctx,kind){
+ /* kind: drills | extra */
+ var t=ctx.type,topic=ctx.topic,g=ctx.grade,qs=[];
+ var a=4+seedNum(g,ctx.sem,ctx.unitIdx,kind==='extra'?5:3)%11, b=3+seedNum(g,ctx.sem,ctx.unitIdx,kind==='extra'?6:4)%9;
+ if(t==='math'){
+   qs.push({q:'احسب: '+a+' × '+b+' + '+(a+b)+'، مبيّنًا ترتيب العمليات.',s:'نبدأ بالضرب قبل الجمع: '+a+' × '+b+' = '+(a*b)+'، ثم نجمع '+(a+b)+' فيكون الناتج '+(a*b+a+b)+'.'});
+   qs.push({q:'مسألة: مع عمر '+(a*b)+' قلمًا وزّعها بالتساوي على '+a+' طلاب. كم قلمًا نال كل طالب؟',s:'نقسم: '+(a*b)+' ÷ '+a+' = '+b+' أقلام لكل طالب. التحقق: '+b+' × '+a+' = '+(a*b)+'.'});
+   qs.push({q:'اشرح بخطواتك: ما القاعدة الأساسية في «'+topic+'»؟ واذكر مثالًا من عندك مع الحل.',s:'جواب نموذجي: تذكر القاعدة كما في الشرح، ثم مثالًا عدديًا صحيحًا وحلًا مرتب الخطوات مع التحقق من النتيجة.'});
+   qs.push({q:'صح أم خطأ مع التعليل: يمكن تغيير ترتيب العمليات في أي مسألة دون أن تتغير النتيجة.',s:'خطأ. ترتيب العمليات قاعدة ثابتة: الأقواس، ثم الضرب والقسمة، ثم الجمع والطرح؛ وتغييره يغيّر النتيجة غالبًا.'});
+ }else if(t==='sci'){
+   qs.push({q:'عرّف بأسلوبك مفهومين أساسيين من وحدة «'+topic+'».',s:'جواب نموذجي: تعريف دقيق مختصر لكل مفهوم مع ذكر مثال أو تطبيق يوضح المعنى.'});
+   qs.push({q:'فسّر علميًا: لماذا تحدث الظاهرة الرئيسة المدروسة في هذه الوحدة؟',s:'جواب نموذجي: ذكر السبب العلمي المباشر، ثم النتيجة المترتبة، بصياغة مرتبة من السبب إلى الأثر.'});
+   qs.push({q:'قارن في جدول بين حالتين أو مفهومين متقابلين في «'+topic+'» من حيث أوجه الشبه والاختلاف.',s:'جواب نموذجي: جدول بصفوف واضحة (وجه المقارنة، الحالة الأولى، الحالة الثانية) وثلاث نقاط على الأقل.'});
+   qs.push({q:'اذكر تطبيقين من الحياة اليومية لأفكار هذه الوحدة، واشرح فائدة كل منهما.',s:'جواب نموذجي: تطبيقان واقعيان مختلفان، مع شرح قصير لكيفية عمل كل منهما وفائدته.'});
+ }else if(t==='arabic'){
+   qs.push({q:'ما الفكرة العامة في نص «'+topic+'»؟ وما الأفكار الجزئية التي تدعمها؟',s:'جواب نموذجي: فكرة عامة بجملة واحدة، ثم فكرتان أو ثلاث جزئيات مرتبة كما وردت في النص.'});
+   qs.push({q:'اشرح معنى ثلاث مفردات من الدرس، وضع كلًا منها في جملة من إنشائك.',s:'جواب نموذجي: معنى صحيح من السياق، وجملة سليمة المعنى والتركيب لكل مفردة.'});
+   qs.push({q:'استخرج من النص مثالًا على القاعدة اللغوية المدروسة، وبيّن موضع الشاهد.',s:'جواب نموذجي: مثال صحيح من النص مع تحديد الكلمة أو التركيب الشاهد وشرح سبب انطباق القاعدة عليه.'});
+   qs.push({q:'اكتب فقرة قصيرة (5–7 أسطر) تعبّر فيها عن رأيك في موضوع الدرس.',s:'جواب نموذجي: فقرة متماسكة بمقدمة وفكرة وخاتمة، مع سلامة اللغة وعلامات الترقيم.'});
+ }else if(t==='lang'){
+   qs.push({q:'اكتب معنى خمس مفردات جديدة من «'+topic+'» وضع كلًا منها في جملة.',s:'جواب نموذجي: معنى صحيح لكل مفردة وجملة سليمة القواعد تستعملها استعمالًا طبيعيًا.'});
+   qs.push({q:'أكمل الجمل بالصيغة الصحيحة للفعل بحسب القاعدة المدروسة في الوحدة.',s:'جواب نموذجي: اختيار الصيغة المناسبة للزمن والفاعل، مع الانتباه لنهايات الأفعال وعلامات الزمن.'});
+   qs.push({q:'اقرأ النص القصير في الدرس ثم أجب: ما الفكرة الرئيسة؟ واذكر تفصيلين داعمين.',s:'جواب نموذجي: فكرة رئيسة بجملة واحدة وتفصيلان من النص نفسه لا من خارج.'});
+   qs.push({q:'اكتب فقرة قصيرة عن نفسك أو عن موضوع الوحدة مستعملًا مفردات الدرس.',s:'جواب نموذجي: 5–7 جمل مترابطة، مفردات من الدرس، وقواعد سليمة في الغالب.'});
+ }else if(t==='info'){
+   qs.push({q:'عرّف المصطلحات الأساسية في «'+topic+'» واذكر وظيفة كل منها.',s:'جواب نموذجي: تعريف مختصر دقيق لكل مصطلح مع وظيفته أو استعماله العملي.'});
+   qs.push({q:'رتّب خطوات تنفيذ المهمة الأساسية في الدرس من البداية حتى الحفظ.',s:'جواب نموذجي: خطوات متسلسلة صحيحة لا يتقدم فيها إجراء على شرطه، وينتهي العمل بالحفظ والتحقق.'});
+   qs.push({q:'ما الأخطاء الشائعة عند تنفيذ هذا الدرس عمليًا؟ وكيف تتجنبها؟',s:'جواب نموذجي: خطآن أو ثلاثة مع سبب كل منها وطريقة تجنبه أو إصلاحه.'});
+   qs.push({q:'مهمة عملية: طبّق ما تعلمته في ملف جديد، ثم صف النتيجة التي حصلت عليها.',s:'جواب نموذجي: تنفيذ صحيح للمهمة ووصف واضح للنتيجة ومكان حفظ الملف.'});
+ }else{
+   qs.push({q:'ما الأفكار الرئيسة في وحدة «'+topic+'»؟ رتّبها واشرح كلًا منها بجملة.',s:'جواب نموذجي: الأفكار مرتبة كما في الشرح، وشرح موجز دقيق لكل فكرة دون حشو.'});
+   qs.push({q:'عرّف المصطلحات الأساسية الواردة في الدرس تعريفًا دقيقًا.',s:'جواب نموذجي: تعريف كل مصطلح بصياغة الكتاب أو بصياغة صحيحة المعنى كاملة العناصر.'});
+   qs.push({q:'علّل: اذكر سببين أو نتيجتين ترتبطان بالفكرة المركزية في الوحدة.',s:'جواب نموذجي: تعليل منطقي يربط السبب بالنتيجة ربطًا صحيحًا مدعومًا بمثال.'});
+   qs.push({q:'كيف تطبّق ما تعلمته في هذه الوحدة في حياتك أو مجتمعك؟ اذكر مثالين.',s:'جواب نموذجي: مثالان واقعيان قابلان للتنفيذ يتصلان اتصالًا مباشرًا بقيم الدرس وأفكاره.'});
+ }
+ if(kind==='extra'){
+   qs.push({q:'سؤال تحدٍّ: صِغ سؤالًا من عندك حول «'+topic+'» ثم أجب عنه إجابة نموذجية كاملة.',s:'جواب نموذجي: سؤال واضح محدد من صلب الوحدة، وإجابة مرتبة تغطي عناصره كلها.'});
+   qs.push({q:'لخّص الوحدة كلها في خمس نقاط مركزة تصلح للمراجعة قبل الامتحان.',s:'جواب نموذجي: خمس نقاط تشمل المفاهيم والقواعد والأمثلة الأهم، بصياغة مختصرة دقيقة.'});
+ }
+ return qs;
+}
+function sectionHTML(ctx,section){
+ var topic=ctx.topic,ideas=ideasFor(ctx.type,topic),ex=exampleFor(ctx);
+ var head='<div class="kv"><span>'+esc(gradeName(ctx.grade))+(ctx.branch?' — '+esc(ctx.branch):'')+'</span><span>'+(ctx.sem===1?'الفصل الأول':'الفصل الثاني')+'</span><span>'+esc(ctx.subjectName)+'</span><span>'+esc(ctx.unitTitle)+'</span></div>';
+ if(section==='explain'){
+   var h=head+'<h2>شرح الوحدة ومحتواها</h2><p>في هذه الوحدة تدرس «'+esc(topic)+'» ضمن مادة '+esc(ctx.subjectName)+'، '+levelWord(ctx.grade)+'.</p>';
+   h+='<h3>أهداف التعلم</h3><ul class="tight"><li>أن تفهم المفاهيم الأساسية في «'+esc(topic)+'» وتشرحها بأسلوبك.</li><li>أن تطبّق ما تعلمته في أمثلة وتدريبات متنوعة.</li><li>أن تربط الدرس بحياتك وبما درسته في الوحدات السابقة.</li></ul>';
+   h+='<h3>الأفكار الرئيسية</h3><ol class="tight">'+ideas.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ol>';
+   h+='<h3>مثال محلول خطوة خطوة</h3><div class="q"><div class="qt">'+esc(ex.q)+'</div><ol class="tight">'+ex.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol></div>';
+   h+='<div class="note"><b>تنبيه للطالب والأستاذ:</b> هذا شرح مساعد أصيل يلخّص محاور الوحدة ويهيّئ للفهم، ولا يغني عن نص الكتاب المدرسي وتدريباته. اقرأ الدرس في كتابك ثم عد إلى هذا الشرح للمراجعة والتثبيت.</div>';
+   h+='<h3>خلاصة الوحدة</h3><p>أهم ما يجب أن يبقى معك من «'+esc(topic)+'»: المفاهيم الأساسية، القاعدة أو الفكرة المركزية، ومثال واحد محلول تستطيع إعادة حله وحدك. إذا قدرت على شرح الوحدة لزميلك دون النظر إلى الكتاب، فقد أتقنتها.</p>';
+   return h;
+ }
+ if(section==='drills'||section==='extra'){
+   var qs=questionsFor(ctx,section);
+   var title=section==='drills'?'حل تدريبات الوحدة':'تدريبات إضافية مع الحلول';
+   var intro=section==='drills'?'تدريبات على نمط أسئلة الوحدة مع حلول نموذجية. حاول بنفسك أولًا، ثم اضغط «إظهار الحل» وقارن.':'تدريبات إضافية لتثبيت الفهم وتوسيعه، مع حلولها. حاول بنفسك أولًا، ثم اضغط «إظهار الحل» وقارن.';
+   var h2=head+'<h2>'+title+'</h2><p>'+intro+'</p>';
+   qs.forEach(function(item,i){
+     h2+='<div class="q"><div class="qt">السؤال '+(i+1)+': '+esc(item.q)+'</div><button class="btn alt" data-sol="sol-'+section+'-'+i+'">إظهار الحل</button><div class="sol" id="sol-'+section+'-'+i+'"><span class="st">الحل:</span> '+esc(item.s)+'</div></div>';
+   });
+   return h2;
+ }
+ /* exam */
+ var eq=questionsFor(ctx,'drills').slice(0,4);
+ var total=ctx.grade>=10?200:(ctx.grade>=7?100:50);
+ var per=Math.floor(total/eq.length);
+ var h3=head+'<h2>نموذج امتحاني — '+esc(ctx.unitTitle)+'</h2>';
+ h3+='<div class="kv"><span>المادة: '+esc(ctx.subjectName)+'</span><span>العلامة الكاملة: '+total+'</span><span>المدة: '+(ctx.grade>=10?'ساعتان':(ctx.grade>=7?'ساعة ونصف':'ساعة واحدة'))+'</span></div>';
+ h3+='<p>أجب عن الأسئلة الآتية كلها، واكتب بخط واضح ومرتب. راجع إجاباتك قبل التسليم.</p>';
+ eq.forEach(function(item,i){
+   var marks=(i===eq.length-1)?(total-per*(eq.length-1)):per;
+   h3+='<div class="q"><span class="marks">'+marks+' علامة</span><div class="qt">السؤال '+(i+1)+': '+esc(item.q)+'</div><button class="btn alt" data-sol="sol-exam-'+i+'">إظهار الحل وسلّم التصحيح</button><div class="sol" id="sol-exam-'+i+'"><span class="st">الحل النموذجي:</span> '+esc(item.s)+'<br><span class="st">سلّم التصحيح:</span> تُوزع علامات هذا السؤال ('+marks+') على عناصر الإجابة بالتساوي تقريبًا، ويُخصم جزء من العلامة عند نقص عنصر أو خطأ في خطوة، ولا يُخصم مرتين عن الخطأ نفسه.</div></div>';
+ });
+ h3+='<div class="note">نموذج تدريبي مساعد على نمط أسئلة الوحدة، وليس ورقة امتحان رسمية. توزيع العلامات تقريبي للتدريب والمراجعة الذاتية.</div>';
+ return h3;
+}
+
+/* الواجهة والتنقل */
+var SECTIONS=[
+ {key:'explain',name:'شرح الوحدة ومحتواها',icon:'📚',desc:'الأهداف والأفكار الرئيسية ومثال محلول خطوة خطوة'},
+ {key:'drills',name:'حل تدريبات الوحدة',icon:'✏️',desc:'تدريبات على نمط الوحدة مع حلول نموذجية مخفية'},
+ {key:'exam',name:'نموذج امتحاني',icon:'📝',desc:'ورقة امتحان تدريبية بعلامات ومدة وسلّم تصحيح'},
+ {key:'extra',name:'تدريبات إضافية مع الحلول',icon:'🎯',desc:'أسئلة إضافية وتحدٍّ وتلخيص للمراجعة'}
+];
+var S={view:'home',grade:null,branch:null,sem:null,subjectKey:null,unitIdx:null,section:null,query:''};
+var stack=[];
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function go(patch){stack.push(clone(S));for(var k in patch)S[k]=patch[k];render();window.scrollTo(0,0);}
+function back(){if(stack.length){S=stack.pop();render();window.scrollTo(0,0);}}
+function goHome(){stack=[];S={view:'home',grade:null,branch:null,sem:null,subjectKey:null,unitIdx:null,section:null,query:''};render();window.scrollTo(0,0);}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+var settings=store('vt-settings')||{dark:false,fs:19};
+function applySettings(){document.body.classList.toggle('dark',!!settings.dark);document.documentElement.style.setProperty('--fs',settings.fs+'px');store('vt-settings',settings);}
+function favs(){return store('vt-favs')||[];}
+function recent(){return store('vt-recent')||[];}
+function unitKey(o){return [o.grade,o.branch||'',o.sem,o.subjectKey,o.unitIdx].join('|');}
+function ctxOf(o){
+ var subs=subjectsFor(o.grade,o.branch),sub=null;
+ subs.forEach(function(s){if(s.key===o.subjectKey)sub=s;});
+ var units=unitsFor(o.grade,o.branch,o.sem,o.subjectKey);
+ var u=units[o.unitIdx]||units[0];
+ return {grade:o.grade,branch:o.branch,sem:o.sem,subjectKey:o.subjectKey,subjectName:sub?sub.name:'',type:sub?sub.type:'social',unitIdx:o.unitIdx,unitTitle:u?u.title:'',topic:u?u.topic:''};
+}
+function pushRecent(o){
+ var k=unitKey(o),r=recent().filter(function(x){return unitKey(x)!==k;});
+ r.unshift({grade:o.grade,branch:o.branch,sem:o.sem,subjectKey:o.subjectKey,unitIdx:o.unitIdx});
+ store('vt-recent',r.slice(0,8));
+}
+function openUnit(o){pushRecent(o);go({view:'unit',grade:o.grade,branch:o.branch||null,sem:o.sem,subjectKey:o.subjectKey,unitIdx:o.unitIdx,section:null});}
+function isFav(o){return favs().indexOf(unitKey(o))>=0;}
+function toggleFav(o){
+ var k=unitKey(o),f=favs();
+ if(f.indexOf(k)>=0)f=f.filter(function(x){return x!==k;});else f.unshift(k);
+ store('vt-favs',f);render();
+}
+function parseKey(k){var p=k.split('|');return {grade:+p[0],branch:p[1]||null,sem:+p[2],subjectKey:p[3],unitIdx:+p[4]};}
+function unitCardHTML(o){
+ var c=ctxOf(o);
+ return '<button class="card" data-openunit="'+esc(unitKey(o))+'"><span class="fav" data-fav="'+esc(unitKey(o))+'" title="المفضلة">'+(isFav(o)?'⭐':'☆')+'</span><span class="t">'+esc(c.unitTitle)+'</span><span class="d">'+esc(gradeName(c.grade))+(c.branch?' — '+esc(c.branch):'')+' · '+(c.sem===1?'الفصل الأول':'الفصل الثاني')+' · '+esc(c.subjectName)+'</span></button>';
+}
+function searchIndex(){
+ var out=[];
+ GRADES.forEach(function(g){
+  var branches=g>=10?['علمي','أدبي']:[null];
+  branches.forEach(function(br){
+   [1,2].forEach(function(sem){
+    subjectsFor(g,br).forEach(function(sub){
+     unitsFor(g,br,sem,sub.key).forEach(function(u){
+      out.push({grade:g,branch:br,sem:sem,subjectKey:sub.key,unitIdx:u.idx,
+        text:(gradeName(g)+' '+(br||'')+' '+(sem===1?'الفصل الأول':'الفصل الثاني')+' '+sub.name+' '+u.title+' '+u.topic)});
+     });
+    });
+   });
+  });
+ });
+ return out;
+}
+var INDEX=null;
+function doSearch(q){
+ q=(q||'').trim();if(!q)return [];
+ if(!INDEX)INDEX=searchIndex();
+ return INDEX.filter(function(x){return x.text.indexOf(q)>=0;}).slice(0,40);
+}
+function crumbsHTML(){
+ var parts=[{label:'الرئيسية',act:'home'}];
+ if(S.grade)parts.push({label:gradeName(S.grade)+(S.branch?' — '+S.branch:''),act:'grade'});
+ if(S.sem)parts.push({label:S.sem===1?'الفصل الأول':'الفصل الثاني',act:'sem'});
+ if(S.subjectKey&&S.grade){var c=ctxOf({grade:S.grade,branch:S.branch,sem:S.sem||1,subjectKey:S.subjectKey,unitIdx:S.unitIdx||0});parts.push({label:c.subjectName,act:'subject'});}
+ if(S.view==='unit'||S.view==='section'){var c2=ctxOf(S);parts.push({label:c2.unitTitle,act:'unit'});}
+ if(S.view==='section'){var sec=SECTIONS.filter(function(x){return x.key===S.section;})[0];if(sec)parts.push({label:sec.name,act:'section'});}
+ if(S.view==='favs')parts.push({label:'المفضلة',act:'favs'});
+ if(S.view==='search')parts.push({label:'نتائج البحث',act:'search'});
+ return parts.map(function(p,i){
+   return (i?'<span class="sep">←</span>':'')+'<button data-crumb="'+p.act+'">'+esc(p.label)+'</button>';
+ }).join('');
+}
+function crumbGo(act){
+ if(act==='home'){goHome();return;}
+ if(act==='grade'){go({view:S.grade>=10&&!S.branch?'branch':'sem',sem:null,subjectKey:null,unitIdx:null,section:null});return;}
+ if(act==='sem'){go({view:'subjects',subjectKey:null,unitIdx:null,section:null});return;}
+ if(act==='subject'){go({view:'units',unitIdx:null,section:null});return;}
+ if(act==='unit'){go({view:'unit',section:null});return;}
+}
+function backBtn(){return stack.length?'<button class="backbtn" id="backBtn">→ رجوع</button>':'';}
+function render(){
+ applySettings();
+ document.getElementById('topbar').innerHTML=
+  '<button class="logo" id="logoBtn"><img src="icons/icon-192.png" alt="">الأستاذ الافتراضي</button><span class="sp"></span>'+
+  '<button class="tbtn" id="favBtn">⭐ المفضلة</button>'+
+  '<button class="tbtn" id="fontMinus" title="تصغير الخط">أ−</button>'+
+  '<button class="tbtn" id="fontPlus" title="تكبير الخط">أ+</button>'+
+  '<button class="tbtn" id="darkBtn">'+(settings.dark?'☀️ نهاري':'🌙 ليلي')+'</button>';
+ document.getElementById('crumbs').innerHTML=crumbsHTML();
+ var app=document.getElementById('app'),h='';
+ if(S.view==='home'){
+   h+='<h1>أهلًا بك في الأستاذ الافتراضي</h1><p class="lead">معينك في المنهاج السوري من الصف الأول حتى الثالث الثانوي: اختر الصف، ثم الفصل، ثم المادة، ثم الوحدة، واطلب الشرح أو حل التدريبات أو نموذجًا امتحانيًا أو تدريبات إضافية مع الحلول.</p>';
+   h+='<div class="searchbox"><input id="searchInput" type="search" placeholder="ابحث عن مادة أو وحدة أو موضوع… مثال: رياضيات، الكسور، الفلسفة" value="'+esc(S.query||'')+'"><button class="btn" id="searchBtn">بحث</button></div>';
+   var r=recent();
+   if(r.length){h+='<h2>آخر ما فتحته</h2><div class="grid">'+r.map(unitCardHTML).join('')+'</div>';}
+   ['ابتدائي','إعدادي','ثانوي'].forEach(function(st){
+     h+='<h2>المرحلة ال'+st+'ة</h2><div class="grid small">';
+     GRADES.filter(function(g){return stageOf(g)===st;}).forEach(function(g){
+       h+='<button class="card" data-grade="'+g+'"><span class="ic">'+(g<=6?'🎒':(g<=9?'📘':'🎓'))+'</span><span class="t">'+esc(gradeName(g))+'</span><span class="badge">'+subjectsFor(g,g>=10?'علمي':null).length+' مواد'+(g>=10?' · علمي / أدبي':'')+'</span></button>';
+     });
+     h+='</div>';
+   });
+   h+='<div class="note">المحتوى هنا شرح مساعد أصيل يلخّص محاور الوحدات ويدرّبك على نمط الأسئلة، ولا ينقل نصوص الكتب حرفيًا. كتابك المدرسي هو المرجع الأول دائمًا.</div>';
+ }
+ else if(S.view==='branch'){
+   h+=backBtn()+'<h1>'+esc(gradeName(S.grade))+'</h1><p class="lead">اختر الفرع:</p><div class="grid">';
+   h+='<button class="card" data-branch="علمي"><span class="ic">🔬</span><span class="t">الفرع العلمي</span><span class="d">رياضيات، فيزياء، كيمياء، أحياء…</span></button>';
+   h+='<button class="card" data-branch="أدبي"><span class="ic">📜</span><span class="t">الفرع الأدبي</span><span class="d">عربي، فلسفة، تاريخ، جغرافيا…</span></button></div>';
+ }
+ else if(S.view==='sem'){
+   h+=backBtn()+'<h1>'+esc(gradeName(S.grade))+(S.branch?' — الفرع ال'+esc(S.branch):'')+'</h1><p class="lead">اختر الفصل:</p><div class="grid">';
+   h+='<button class="card" data-sem="1"><span class="ic">🍂</span><span class="t">الفصل الأول</span><span class="d">'+subjectsFor(S.grade,S.branch).length+' مواد</span></button>';
+   h+='<button class="card" data-sem="2"><span class="ic">🌸</span><span class="t">الفصل الثاني</span><span class="d">'+subjectsFor(S.grade,S.branch).length+' مواد</span></button></div>';
+ }
+ else if(S.view==='subjects'){
+   h+=backBtn()+'<h1>مواد '+esc(gradeName(S.grade))+(S.branch?' — '+esc(S.branch):'')+'</h1><p class="lead">'+(S.sem===1?'الفصل الأول':'الفصل الثاني')+' · اختر المادة:</p><div class="grid">';
+   subjectsFor(S.grade,S.branch).forEach(function(sub){
+     h+='<button class="card" data-subject="'+sub.key+'"><span class="ic">'+sub.icon+'</span><span class="t">'+esc(sub.name)+'</span><span class="badge">6 وحدات</span></button>';
+   });
+   h+='</div>';
+ }
+ else if(S.view==='units'){
+   var c0=ctxOf({grade:S.grade,branch:S.branch,sem:S.sem,subjectKey:S.subjectKey,unitIdx:0});
+   h+=backBtn()+'<h1>'+esc(c0.subjectName)+'</h1><p class="lead">'+esc(gradeName(S.grade))+(S.branch?' — '+esc(S.branch):'')+' · '+(S.sem===1?'الفصل الأول':'الفصل الثاني')+' · اختر الوحدة:</p><div class="grid">';
+   unitsFor(S.grade,S.branch,S.sem,S.subjectKey).forEach(function(u){
+     var o={grade:S.grade,branch:S.branch,sem:S.sem,subjectKey:S.subjectKey,unitIdx:u.idx};
+     h+='<button class="card" data-openunit="'+esc(unitKey(o))+'"><span class="fav" data-fav="'+esc(unitKey(o))+'" title="المفضلة">'+(isFav(o)?'⭐':'☆')+'</span><span class="t">'+esc(u.title)+'</span><span class="d">شرح · حل تدريبات · نموذج امتحاني · تدريبات إضافية</span></button>';
+   });
+   h+='</div>';
+ }
+ else if(S.view==='unit'){
+   var c=ctxOf(S);
+   h+=backBtn()+'<h1>'+esc(c.unitTitle)+'</h1><p class="lead">'+esc(gradeName(c.grade))+(c.branch?' — '+esc(c.branch):'')+' · '+(c.sem===1?'الفصل الأول':'الفصل الثاني')+' · '+esc(c.subjectName)+'</p>';
+   h+='<p><button class="btn alt" id="favToggle">'+(isFav(S)?'⭐ في المفضلة — إزالة':'☆ أضف إلى المفضلة')+'</button></p>';
+   h+='<h2>ماذا تريد؟</h2><div class="grid">';
+   SECTIONS.forEach(function(sec){
+     h+='<button class="card" data-section="'+sec.key+'"><span class="ic">'+sec.icon+'</span><span class="t">'+esc(sec.name)+'</span><span class="d">'+esc(sec.desc)+'</span></button>';
+   });
+   h+='</div>';
+ }
+ else if(S.view==='section'){
+   var c3=ctxOf(S);
+   var sec2=SECTIONS.filter(function(x){return x.key===S.section;})[0];
+   h+=backBtn()+'<h1>'+esc(sec2?sec2.name:'')+'</h1>';
+   h+='<p><button class="btn alt" id="printBtn">🖨️ طباعة</button><button class="btn alt" id="downloadBtn">⬇️ تنزيل الدرس كنص</button><button class="btn alt" id="favToggle">'+(isFav(S)?'⭐ في المفضلة — إزالة':'☆ أضف إلى المفضلة')+'</button></p>';
+   h+='<div class="panel" id="lessonPanel">'+sectionHTML(c3,S.section)+'</div>';
+ }
+ else if(S.view==='favs'){
+   var f=favs();
+   h+=backBtn()+'<h1>⭐ المفضلة</h1>';
+   if(!f.length)h+='<div class="empty">لا وحدات في المفضلة بعد.<br>اضغط ☆ على أي وحدة لتضيفها هنا.</div>';
+   else h+='<div class="grid">'+f.map(function(k){return unitCardHTML(parseKey(k));}).join('')+'</div>';
+ }
+ else if(S.view==='search'){
+   var res=doSearch(S.query);
+   h+=backBtn()+'<h1>نتائج البحث عن «'+esc(S.query)+'»</h1>';
+   h+='<div class="searchbox"><input id="searchInput" type="search" placeholder="ابحث عن مادة أو وحدة أو موضوع…" value="'+esc(S.query||'')+'"><button class="btn" id="searchBtn">بحث</button></div>';
+   if(!res.length)h+='<div class="empty">لا نتائج مطابقة. جرّب كلمة أقصر أو اسم مادة، مثال: رياضيات، علوم، تاريخ.</div>';
+   else h+='<p class="lead">'+res.length+' نتيجة:</p><div class="grid">'+res.map(unitCardHTML).join('')+'</div>';
+ }
+ app.innerHTML=h;
+ bind();
+}
+function plainLesson(){
+ var c=ctxOf(S),sec=SECTIONS.filter(function(x){return x.key===S.section;})[0];
+ var tmp=document.createElement('div');tmp.innerHTML=sectionHTML(c,S.section);
+ var text=(sec?sec.name:'')+'\n'+c.unitTitle+'\n'+gradeName(c.grade)+(c.branch?' — '+c.branch:'')+' · '+(c.sem===1?'الفصل الأول':'الفصل الثاني')+' · '+c.subjectName+'\n\n'+(tmp.textContent||'').replace(/\n{3,}/g,'\n\n');
+ return text;
+}
+function bind(){
+ function on(id,fn){var e=document.getElementById(id);if(e)e.addEventListener('click',fn);}
+ on('logoBtn',goHome);
+ on('backBtn',back);
+ on('favBtn',function(){go({view:'favs'});});
+ on('darkBtn',function(){settings.dark=!settings.dark;applySettings();render();});
+ on('fontPlus',function(){settings.fs=Math.min(26,settings.fs+1);applySettings();});
+ on('fontMinus',function(){settings.fs=Math.max(15,settings.fs-1);applySettings();});
+ on('favToggle',function(){toggleFav(S);});
+ on('printBtn',function(){window.print();});
+ on('downloadBtn',function(){
+   var blob=new Blob([plainLesson()],{type:'text/plain;charset=utf-8'});
+   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+   a.download='الأستاذ-الافتراضي-درس.txt';document.body.appendChild(a);a.click();
+   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+ });
+ function doSearchUI(){var i=document.getElementById('searchInput');var q=i?i.value:'';go({view:'search',query:q});}
+ on('searchBtn',doSearchUI);
+ var si=document.getElementById('searchInput');
+ if(si)si.addEventListener('keydown',function(e){if(e.key==='Enter')doSearchUI();});
+ document.querySelectorAll('[data-crumb]').forEach(function(e){e.addEventListener('click',function(){crumbGo(e.getAttribute('data-crumb'));});});
+ document.querySelectorAll('[data-grade]').forEach(function(e){e.addEventListener('click',function(){
+   var g=+e.getAttribute('data-grade');
+   if(g>=10)go({view:'branch',grade:g,branch:null,sem:null,subjectKey:null,unitIdx:null,section:null});
+   else go({view:'sem',grade:g,branch:null,sem:null,subjectKey:null,unitIdx:null,section:null});
+ });});
+ document.querySelectorAll('[data-branch]').forEach(function(e){e.addEventListener('click',function(){go({view:'sem',branch:e.getAttribute('data-branch')});});});
+ document.querySelectorAll('[data-sem]').forEach(function(e){e.addEventListener('click',function(){go({view:'subjects',sem:+e.getAttribute('data-sem')});});});
+ document.querySelectorAll('[data-subject]').forEach(function(e){e.addEventListener('click',function(){go({view:'units',subjectKey:e.getAttribute('data-subject')});});});
+ document.querySelectorAll('[data-openunit]').forEach(function(e){e.addEventListener('click',function(ev){
+   if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute('data-fav'))return;
+   openUnit(parseKey(e.getAttribute('data-openunit')));
+ });});
+ document.querySelectorAll('[data-fav]').forEach(function(e){e.addEventListener('click',function(ev){ev.stopPropagation();toggleFav(parseKey(e.getAttribute('data-fav')));});});
+ document.querySelectorAll('[data-section]').forEach(function(e){e.addEventListener('click',function(){go({view:'section',section:e.getAttribute('data-section')});});});
+ document.querySelectorAll('[data-sol]').forEach(function(e){e.addEventListener('click',function(){
+   var t=document.getElementById(e.getAttribute('data-sol'));
+   if(t){var open=t.classList.toggle('open');e.textContent=open?'إخفاء الحل':(S.section==='exam'?'إظهار الحل وسلّم التصحيح':'إظهار الحل');}
+ });});
+}
+window.__VT={GRADES:GRADES,subjectsFor:subjectsFor,unitsFor:unitsFor,sectionHTML:sectionHTML,ctxOf:ctxOf,doSearch:doSearch,searchIndex:searchIndex,SECTIONS:SECTIONS,getState:function(){return clone(S);}};
+render();
+})();
