@@ -17,32 +17,43 @@ var CATALOG={
  science:{name:'العلوم',icon:'🔬',type:'sci',topics:['جسم الإنسان وأجهزته','النباتات والحيوانات','المادة وحالاتها','الطاقة وأشكالها','الأرض والفضاء','البيئة والمحافظة عليها','الضوء والصوت','الكهرباء والمغناطيسية','الغذاء والصحة','الماء والهواء','القوى والحركة','الاختراعات والتقنية']},
  physics:{name:'الفيزياء',icon:'⚛️',type:'sci',topics:['القياس والوحدات','الحركة والقوى','الطاقة والشغل','الكهرباء الساكنة والتيار','المغناطيسية والحث','الضوء والبصريات','الموجات والصوت','الحرارة والديناميكا الحرارية','الميكانيك: الاندفاع والتصادم','الفيزياء الحديثة','الإلكترونيات','مسائل شاملة وتطبيقات']},
  chemistry:{name:'الكيمياء',icon:'🧪',type:'sci',topics:['بنية الذرة والجدول الدوري','الروابط الكيميائية','المعادلات والتفاعلات','الأحماض والأسس والأملاح','المحاليل والتراكيز','الكيمياء العضوية: مدخل','الهيدروكربونات ومشتقاتها','التوازن الكيميائي','الأكسدة والإرجاع','الكيمياء التحليلية','الصناعات الكيميائية','مسائل شاملة وتطبيقات']},
- biology:{name:'الأحياء',icon:'🧬',type:'sci',topics:['الخلية وبنيتها','الأنسجة والأعضاء','الوراثة والجينات','الجهاز العصبي والحواس','الجهاز الهضمي والتغذية','الجهاز التنفسي والدوراني','التكاثر والنمو','البيئة والتوازن الحيوي','المناعة والأمراض','التطور والتنوع الحيوي','التقنية الحيوية','مراجعة شاملة']},
+ biology:{name:'الأحياء',icon:'🧬',type:'sci',topics:['الخلية وبنيتها','الأنسجة والأعضاء','الوراثة والجينات','الجهاز العصبي والحواس','الجهاز الهضمي والتغذية','الجهاز التنفسي والدوراني','التكاثر والنمو','البيئة والتوازن الحيوي','المناعة والأمراض','التنوع الحيوي والكائنات الحية','التقنية الحيوية','مراجعة شاملة']},
  english:{name:'اللغة الإنكليزية',icon:'🇬🇧',type:'lang',topics:['Greetings and Introductions — التحيات والتعارف','Family and Home — العائلة والبيت','School Life — الحياة المدرسية','Daily Routines — الروتين اليومي','Food and Health — الطعام والصحة','Weather and Seasons — الطقس والفصول','Travel and Places — السفر والأماكن','Jobs and Future — المهن والمستقبل','Environment — البيئة','Technology — التقنية','Stories and Reading — قصص وقراءة','Grammar Review — مراجعة القواعد']},
  french:{name:'اللغة الفرنسية / الروسية',icon:'🌍',type:'lang',topics:['التحيات والتعارف','العائلة والأصدقاء','المدرسة والصف','الأيام والفصول','الطعام والتسوق','البيت والمدينة','الطبيعة والطقس','الهوايات والرياضة','السفر والمواصلات','المهن والمستقبل','قصص وقراءة','مراجعة القواعد والمفردات']},
  social:{name:'الدراسات الاجتماعية',icon:'🗺️',type:'social',topics:['وطني سوريا: الأرض والسكان','الحضارات القديمة في سوريا','الخرائط والاتجاهات','الموارد الطبيعية','المدن والمحافظات السورية','التاريخ العربي الإسلامي','الجغرافيا الطبيعية','الاقتصاد والمهن','التراث والعادات','الوطن العربي','العالم من حولنا','المواطنة والمجتمع']},
  history:{name:'التاريخ',icon:'🏛️',type:'social',topics:['الحضارات القديمة','سوريا عبر العصور','العصور الوسطى','الدولة العربية الإسلامية','العصر الحديث وبداياته','الحربان العالميتان','الاستقلال وبناء الدولة','القضية الفلسطينية','العالم المعاصر','شخصيات تاريخية','مصادر التاريخ ودراستها','مراجعة شاملة']},
  geography:{name:'الجغرافيا',icon:'🌐',type:'social',topics:['الأرض وخرائطها','المناخ وعناصره','التضاريس والمياه','السكان والعمران','الموارد والطاقة','الزراعة والصناعة','التجارة والنقل','سوريا: جغرافيا طبيعية','سوريا: جغرافيا بشرية واقتصادية','الوطن العربي','قارات العالم','البيئة والمشكلات العالمية']},
  philosophy:{name:'الفلسفة',icon:'🧠',type:'social',topics:['مدخل إلى الفلسفة','نظرية المعرفة','المنطق وأقسامه','الأخلاق والقيم','الفلسفة اليونانية','الفلسفة العربية الإسلامية','الفلسفة الحديثة','علم النفس: مدخل','الشخصية والسلوك','علم الاجتماع','الفكر المعاصر','مراجعة شاملة']},
- religion:{name:'التربية الدينية',icon:'🕊️',type:'religion',topics:['الإيمان بالله','العبادات وأحكامها','السيرة النبوية / حياة السيد المسيح','الأخلاق والقيم','القصص والعبر','الأسرة والمجتمع','الصدق والأمانة','الرحمة والتسامح','حب الوطن وخدمة الناس','الصلاة والدعاء','المناسبات الدينية','مراجعة شاملة']},
- info:{name:'المعلوماتية',icon:'💻',type:'info',topics:['الحاسوب ومكوناته','أنظمة التشغيل والملفات','معالجة النصوص','الجداول الإلكترونية','العروض التقديمية','الإنترنت والبحث الآمن','البرمجة: مفاهيم أساسية','الخوارزميات والمخططات','قواعد البيانات','الشبكات والاتصالات','الأمن الرقمي','مشاريع تطبيقية']},
- national:{name:'التربية الوطنية',icon:'🇸🇾',type:'social',topics:['الوطن والمواطنة','الدستور والقوانين','مؤسسات الدولة','الحقوق والواجبات','الوحدة الوطنية','التراث والهوية','المشاركة المجتمعية','البيئة والتنمية','الأمن والسلامة','العمل التطوعي','سوريا والعالم','مراجعة شاملة']},
- art:{name:'التربية الفنية والموسيقية',icon:'🎨',type:'art',topics:['الألوان وخلطها','الرسم من الطبيعة','الزخرفة العربية','الأشغال اليدوية','الإيقاع والمقامات','الغناء الجماعي','التراث الفني السوري','التشكيل بالخامات','الخط العربي','المسرح المدرسي','الآلات الموسيقية','معرض الأعمال']},
+ religionIslam:{name:'التربية الإسلامية',icon:'🕊️',type:'religion',topics:['الإيمان بالله','العبادات وأحكامها','السيرة النبوية / حياة السيد المسيح','الأخلاق والقيم','القصص والعبر','الأسرة والمجتمع','الصدق والأمانة','الرحمة والتسامح','حب الوطن وخدمة الناس','الصلاة والدعاء','المناسبات الدينية','مراجعة شاملة']},
+ religionChristian:{name:'التربية المسيحية',icon:'✝️',type:'religion',topics:['الله الخالق والمحب','حياة السيد المسيح وتعاليمه','الأمثال والعبر','الصلاة والعبادة','الأخلاق والقيم المسيحية','الكنيسة والأسرة','الصدق والأمانة','الرحمة والمحبة','خدمة الناس والمجتمع','المناسبات والأعياد','القديسون وسيرهم','مراجعة شاملة']},
+ physchem:{name:'الفيزياء والكيمياء',icon:'⚗️',type:'sci',topics:['القياس والوحدات','المادة وخواصها','الحركة والقوى','الذرة والعناصر','الطاقة وتحولاتها','التفاعلات الكيميائية','الكهرباء والمغناطيسية','الأحماض والأسس','الضوء والصوت','المحاليل','الحرارة','مسائل شاملة']},
+ music:{name:'التربية الموسيقية',icon:'🎵',type:'art',topics:['الإيقاع والنبض','النغمات والسلم الموسيقي','الغناء الجماعي','الآلات الموسيقية','المقامات العربية','التراث الموسيقي السوري','قراءة النوتة','الأغنية المدرسية','الاستماع والتذوق','الإنشاد والترانيم التراثية','فرق موسيقية','معرض وحفل مدرسي']},
+ statistics:{name:'الإحصاء',icon:'📊',type:'math',topics:['جمع البيانات وتنظيمها','الجداول التكرارية','التمثيل البياني','الوسط الحسابي','الوسيط والمنوال','التشتت والانحراف','الاحتمالات: مدخل','العينات','الارتباط','تطبيقات حياتية','مسائل شاملة','مراجعة']},
+ info:{name:'تكنولوجيا المعلومات والاتصالات',icon:'💻',type:'info',topics:['الحاسوب ومكوناته','أنظمة التشغيل والملفات','معالجة النصوص','الجداول الإلكترونية','العروض التقديمية','الإنترنت والبحث الآمن','البرمجة: مفاهيم أساسية','الخوارزميات والمخططات','قواعد البيانات','الشبكات والاتصالات','الأمن الرقمي','مشاريع تطبيقية']},
+ art:{name:'التربية الفنية',icon:'🎨',type:'art',topics:['الألوان وخلطها','الرسم من الطبيعة','الزخرفة العربية','الأشغال اليدوية','الإيقاع والمقامات','الغناء الجماعي','التراث الفني السوري','التشكيل بالخامات','الخط العربي','المسرح المدرسي','الآلات الموسيقية','معرض الأعمال']},
  sport:{name:'التربية الرياضية',icon:'⚽',type:'art',topics:['اللياقة البدنية','ألعاب القوى','كرة القدم','كرة السلة','الجمباز','الألعاب الشعبية','الصحة والغذاء الرياضي','الروح الرياضية','السباحة والسلامة','تمارين الإحماء والإطالة','بطولات مدرسية','مراجعة وتقويم']}
 };
 function subjectsFor(grade,branch){
+ /* مواد معتمدة وفق قوائم كتب منصة المناهج السورية الرسمية
+    sep.edu.sy/books/pdf للعام 2025-2026 و2026-2027 (تدقيق 29 كانون الأول 2026).
+    التربية الوطنية محذوفة نهائيًا بالقرار 104 (كانون الثاني 2025)،
+    والتربية الدينية إسلامية ومسيحية منفصلتان كما في الكتب الرسمية. */
  var keys;
- if(grade<=3)keys=['arabic','math','science','english','religion','art','sport'];
- else if(grade<=6)keys=['arabic','math','science','english','social','religion','info','art','sport'];
- else if(grade<=9)keys=['arabic','math','physics','chemistry','biology','english','french','social','religion','info','art'];
- else if(branch==='أدبي')keys=['arabic','philosophy','history','geography','english','french','math','religion','info','national'];
- else keys=['math','physics','chemistry','biology','arabic','english','french','religion','info','national'];
+ if(grade<=6)keys=['arabic','math','science','english','social','religionIslam','religionChristian','art','music'];
+ else if(grade<=9)keys=['arabic','math','physchem','biology','english','french','history','geography','info','religionIslam','religionChristian','art','music'];
+ else if(grade===10&&branch==='أدبي')keys=['arabic','philosophy','history','geography','english','french','info','religionIslam','religionChristian','art'];
+ else if(grade===11&&branch==='أدبي')keys=['arabic','philosophy','history','geography','statistics','english','french','info','religionIslam','religionChristian'];
+ else if(grade===12&&branch==='أدبي')keys=['arabic','philosophy','history','geography','english','french','religionIslam','religionChristian'];
+ else if(grade===10)keys=['math','physics','chemistry','biology','arabic','philosophy','english','french','info','religionIslam','religionChristian','art'];
+ else if(grade===11)keys=['math','physics','chemistry','biology','arabic','philosophy','english','french','info','religionIslam','religionChristian'];
+ else keys=['math','physics','chemistry','biology','arabic','english','french','religionIslam','religionChristian'];
  return keys.map(function(k){return {key:k,name:CATALOG[k].name,icon:CATALOG[k].icon,type:CATALOG[k].type};});
 }
 var UNIT_WORDS=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة'];
 function unitsFor(grade,branch,sem,subjKey){
  var cat=CATALOG[subjKey];if(!cat)return [];
- var real=(typeof realUnits==='function')?realUnits(grade,branch,subjKey):null;
+ var real=(typeof realUnitsSem==='function')?realUnitsSem(grade,sem,subjKey):null;
+ if(!real)real=(typeof realUnits==='function')?realUnits(grade,branch,subjKey):null;
  if(real){
    /* وحدات الكتاب الحقيقية كاملة كما في فهرسه، في الفصلين معًا */
    return real.map(function(topic,i){
@@ -74,6 +85,28 @@ var REAL_UNITS={
  '10|علمي|philosophy':['الفلسفة: نشأتها ومعناها ودوافع التفلسف','مهارات التفلسف ووظيفة الفلسفة وأنواع التفكير','مصادر المعرفة وأنماط فاسدة للمعرفة','علم الاجتماع: الجماعات البشرية','علم النفس: الشخصية والسلوك','الفضيلة والقيم'],
  '9||english':['Work Together to Make it Better','Creativity and Initiatives','A More Comfortable Life','The Future','Reading and Stories','Grammar Review']
 };
+
+/* وحدات الصف السابع الحقيقية بحسب الفصل — تحققنا منها في 29 كانون الأول 2026
+   من فهارس/صفحات كتب المنهاج السوري الجديد ومنصة أفدني (انظر README).
+   ما لم يثبت عنوانه بقي موضوعيًا ولم يُدّعَ أنه حرفي. */
+var REAL_UNITS_SEM={
+ '7|1|arabic':['الانتماء والمواطنة','الثقافة والفنون','القيم الاجتماعية'],
+ '7|2|arabic':['قضايا شبابية','البيئة والسكان','نصوص تراثية'],
+ '7|1|math':['الأعداد الطبيعية والصحيحة والعادية والعمليات عليها','العبارات الجبرية والمعادلات','التناظر والتحويلات الهندسية','الإحصاء والاحتمالات'],
+ '7|2|math':['النسبة والتناسب','المثلث والدائرة','متوازي الأضلاع والمجسمات','الاحتمالات'],
+ '7|1|physchem':['الحركة والتحريك: الحركة والسكون والقوة والحركة','الضغط ودافعة أرخميدس والعمل والاستطاعة'],
+ '7|2|physchem':['الحرارة وبنية المادة','المادة والطاقة: العناصر والمركبات والأمواج والصوتيات'],
+ '7|1|biology':['الخلية','أصل ونشوء الأحياء'],
+ '7|2|biology':['حياة النباتات','الصحة','البيئة'],
+ '7|1|geography':['مدخل لدراسة القارات','قارة آسيا'],
+ '7|2|geography':['قارة إفريقيا','قارة أوروبا'],
+ '7|1|history':['الدولة الأموية','الدولة العباسية'],
+ '7|1|english':['Unit 1: School Life — الحياة المدرسية','Unit 2: Meeting Friends — لقاء الأصدقاء','Unit 3: Hobbies Around the World — الهوايات حول العالم','Unit 4: Unforgettable Experience — تجربة لا تُنسى','Unit 5: Advanced Life — الحياة المتقدمة','Unit 6: New Inventions — اختراعات جديدة'],
+ '7|2|english':['Unit 7: A Safe Life — حياة آمنة','Unit 8: The Valuable Nature — الطبيعة الثمينة','Unit 9: Friends and Community — الأصدقاء والمجتمع','Unit 10: Journeys — رحلات','Unit 11: Technology — التقنية','Unit 12: Culture — الثقافة']
+};
+function realUnitsSem(grade,sem,subjKey){
+ return REAL_UNITS_SEM[grade+'|'+sem+'|'+subjKey]||null;
+}
 function realUnits(grade,branch,subjKey){
  return REAL_UNITS[grade+'|'+(branch||'')+'|'+subjKey]||null;
 }
@@ -100,7 +133,7 @@ function directBookUrl(grade,branch,subjKey){
 function sourceBoxHTML(ctx,section){
  var page=bookPageUrl(ctx.grade,ctx.branch);
  var direct=directBookUrl(ctx.grade,ctx.branch,ctx.subjectKey);
- var isReal=!!realUnits(ctx.grade,ctx.branch,ctx.subjectKey);
+ var isReal=!!(realUnitsSem(ctx.grade,ctx.sem,ctx.subjectKey)||realUnits(ctx.grade,ctx.branch,ctx.subjectKey));
  var h='<div class="note sourcebox"><b>📕 مصدر هذه الوحدة في المنهاج الحقيقي</b><br>';
  h+='الكتاب الرسمي لهذه المادة ('+esc(ctx.subjectName)+' — '+esc(gradeName(ctx.grade))+(ctx.branch?' '+esc(ctx.branch):'')+') على منصة المناهج السورية: ';
  if(direct)h+='<a class="inlink" href="'+direct+'" target="_blank" rel="noopener noreferrer">فتح الكتاب الرسمي PDF مباشرة ↗</a> · ';
@@ -153,7 +186,7 @@ function exampleFor(ctx){
 function questionsFor(ctx,kind){
  /* kind: drills | extra */
  var t=ctx.type,topic=ctx.topic,g=ctx.grade,qs=[];
- var a=4+seedNum(g,ctx.sem,ctx.unitIdx,kind==='extra'?5:3)%11, b=3+seedNum(g,ctx.sem,ctx.unitIdx,kind==='extra'?6:4)%9;
+ var v=ctx.variant||0; var a=4+seedNum(g+v*3,ctx.sem,ctx.unitIdx+v,kind==='extra'?5:3)%11, b=3+seedNum(g,ctx.sem+v,ctx.unitIdx,kind==='extra'?6:4)%9;
  if(t==='math'){
    qs.push({q:'احسب: '+a+' × '+b+' + '+(a+b)+'، مبيّنًا ترتيب العمليات.',s:'نبدأ بالضرب قبل الجمع: '+a+' × '+b+' = '+(a*b)+'، ثم نجمع '+(a+b)+' فيكون الناتج '+(a*b+a+b)+'.'});
    qs.push({q:'مسألة: مع عمر '+(a*b)+' قلمًا وزّعها بالتساوي على '+a+' طلاب. كم قلمًا نال كل طالب؟',s:'نقسم: '+(a*b)+' ÷ '+a+' = '+b+' أقلام لكل طالب. التحقق: '+b+' × '+a+' = '+(a*b)+'.'});
@@ -185,6 +218,7 @@ function questionsFor(ctx,kind){
    qs.push({q:'علّل: اذكر سببين أو نتيجتين ترتبطان بالفكرة المركزية في الوحدة.',s:'جواب نموذجي: تعليل منطقي يربط السبب بالنتيجة ربطًا صحيحًا مدعومًا بمثال.'});
    qs.push({q:'كيف تطبّق ما تعلمته في هذه الوحدة في حياتك أو مجتمعك؟ اذكر مثالين.',s:'جواب نموذجي: مثالان واقعيان قابلان للتنفيذ يتصلان اتصالًا مباشرًا بقيم الدرس وأفكاره.'});
  }
+ if(ctx.variant){var r=ctx.variant%qs.length;qs=qs.slice(r).concat(qs.slice(0,r));}
  if(kind==='extra'){
    qs.push({q:'سؤال تحدٍّ: صِغ سؤالًا من عندك حول «'+topic+'» ثم أجب عنه إجابة نموذجية كاملة.',s:'جواب نموذجي: سؤال واضح محدد من صلب الوحدة، وإجابة مرتبة تغطي عناصره كلها.'});
    qs.push({q:'لخّص الوحدة كلها في خمس نقاط مركزة تصلح للمراجعة قبل الامتحان.',s:'جواب نموذجي: خمس نقاط تشمل المفاهيم والقواعد والأمثلة الأهم، بصياغة مختصرة دقيقة.'});
@@ -231,7 +265,7 @@ function sectionHTML(ctx,section){
    var qs=questionsFor(ctx,section);
    var title=section==='drills'?'حل تدريبات الوحدة':'تدريبات إضافية مع الحلول';
    var intro=section==='drills'?'تدريبات على نمط أسئلة الوحدة مع حلول نموذجية. حاول بنفسك أولًا، ثم اضغط «إظهار الحل» وقارن.':'تدريبات إضافية لتثبيت الفهم وتوسيعه، مع حلولها. حاول بنفسك أولًا، ثم اضغط «إظهار الحل» وقارن.';
-   var h2=head+'<h2>'+title+'</h2><p>'+intro+'</p>';
+   var h2=head+'<h2>'+title+'</h2><p>'+intro+'</p><p><span class="badge">المجموعة رقم '+((ctx.variant||0)+1)+'</span> <button class="btn" data-regen="'+section+'">🔄 تدريبات جديدة</button></p>';
    qs.forEach(function(item,i){
      h2+='<div class="q"><div class="qt">السؤال '+(i+1)+': '+esc(item.q)+'</div><button class="btn alt" data-sol="sol-'+section+'-'+i+'">إظهار الحل</button><div class="sol" id="sol-'+section+'-'+i+'"><span class="st">الحل:</span> '+esc(item.s)+'</div></div>';
    });
@@ -243,7 +277,7 @@ function sectionHTML(ctx,section){
  var eq=examQuestions(ctx);
  var total=ctx.grade>=10?200:(ctx.grade>=7?100:50);
  var per=Math.floor(total/eq.length);
- var h3=head+'<h2>نموذج امتحاني — '+esc(ctx.unitTitle)+'</h2>';
+ var h3=head+'<h2>نموذج امتحاني — '+esc(ctx.unitTitle)+'</h2><p><span class="badge">النموذج رقم '+((ctx.variant||0)+1)+'</span> <button class="btn" data-regen="exam">🔄 نموذج جديد</button></p><p class="lead">كل ضغطة على «نموذج جديد» تولّد أسئلة وأرقامًا مختلفة على الوحدة نفسها.</p>';
  h3+='<div class="kv"><span>المادة: '+esc(ctx.subjectName)+'</span><span>العلامة الكاملة: '+total+'</span><span>المدة: '+(ctx.grade>=10?'ساعتان':(ctx.grade>=7?'ساعة ونصف':'ساعة واحدة'))+'</span></div>';
  h3+='<p>أجب عن الأسئلة الآتية كلها، واكتب بخط واضح ومرتب. راجع إجاباتك قبل التسليم.</p>';
  eq.forEach(function(item,i){
@@ -288,12 +322,12 @@ var SECTIONS=[
  {key:'exam',name:'نموذج امتحاني',icon:'📝',desc:'ورقة امتحان تدريبية بعلامات ومدة وسلّم تصحيح'},
  {key:'extra',name:'تدريبات إضافية مع الحلول',icon:'🎯',desc:'أسئلة إضافية وتحدٍّ وتلخيص للمراجعة'}
 ];
-var S={view:'home',grade:null,branch:null,sem:null,subjectKey:null,unitIdx:null,section:null,query:''};
+var S={view:'home',grade:null,branch:null,sem:null,subjectKey:null,unitIdx:null,section:null,query:'',variant:0};
 var stack=[];
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function go(patch){stack.push(clone(S));for(var k in patch)S[k]=patch[k];render();window.scrollTo(0,0);}
 function back(){if(stack.length){S=stack.pop();render();window.scrollTo(0,0);}}
-function goHome(){stack=[];S={view:'home',grade:null,branch:null,sem:null,subjectKey:null,unitIdx:null,section:null,query:''};render();window.scrollTo(0,0);}
+function goHome(){stack=[];S={view:'home',grade:null,branch:null,sem:null,subjectKey:null,unitIdx:null,section:null,query:'',variant:0};render();window.scrollTo(0,0);}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
 var settings=store('vt-settings')||{dark:false,fs:19};
 function applySettings(){document.body.classList.toggle('dark',!!settings.dark);document.documentElement.style.setProperty('--fs',settings.fs+'px');store('vt-settings',settings);}
@@ -305,14 +339,14 @@ function ctxOf(o){
  subs.forEach(function(s){if(s.key===o.subjectKey)sub=s;});
  var units=unitsFor(o.grade,o.branch,o.sem,o.subjectKey);
  var u=units[o.unitIdx]||units[0];
- return {grade:o.grade,branch:o.branch,sem:o.sem,subjectKey:o.subjectKey,subjectName:sub?sub.name:'',type:sub?sub.type:'social',unitIdx:o.unitIdx,unitTitle:u?u.title:'',topic:u?u.topic:''};
+ return {grade:o.grade,branch:o.branch,sem:o.sem,subjectKey:o.subjectKey,subjectName:sub?sub.name:'',type:sub?sub.type:'social',unitIdx:o.unitIdx,unitTitle:u?u.title:'',topic:u?u.topic:'',variant:o.variant||0};
 }
 function pushRecent(o){
  var k=unitKey(o),r=recent().filter(function(x){return unitKey(x)!==k;});
  r.unshift({grade:o.grade,branch:o.branch,sem:o.sem,subjectKey:o.subjectKey,unitIdx:o.unitIdx});
  store('vt-recent',r.slice(0,8));
 }
-function openUnit(o){pushRecent(o);go({view:'unit',grade:o.grade,branch:o.branch||null,sem:o.sem,subjectKey:o.subjectKey,unitIdx:o.unitIdx,section:null});}
+function openUnit(o){pushRecent(o);go({view:'unit',grade:o.grade,branch:o.branch||null,sem:o.sem,subjectKey:o.subjectKey,unitIdx:o.unitIdx,section:null,variant:0});}
 function isFav(o){return favs().indexOf(unitKey(o))>=0;}
 function toggleFav(o){
  var k=unitKey(o),f=favs();
@@ -390,7 +424,7 @@ function render(){
      });
      h+='</div>';
    });
-   h+='<div class="note">الشرح والحلول والنماذج الامتحانية هنا مساعدة مبنية على محاور المنهاج السوري ووحدات الكتب الحقيقية حيث تحققنا منها، ومرتبطة برابط الكتاب الرسمي لكل صف ومادة، ولا تنقل نصوص الكتب حرفيًا؛ النص والحلول الرسمية في الكتاب المرتبط. <a class="inlink" href="https://nccd.gov.sy/book" target="_blank" rel="noopener noreferrer">الكتاب المدرسي الرسمي ↗</a> من مصادره الرسمية هو المرجع الأول دائمًا، وروابط الاستزادة أدناه توصلك إليه.</div>';
+   h+='<div class="note">المحتوى محدّث وفق مناهج 2026 (العام الدراسي 2025-2026 وما أُعلن لـ2026-2027)، وآخر تدقيق للمواد والكتب: 29 كانون الأول 2026، على قوائم كتب منصة المناهج السورية الرسمية. التربية الوطنية محذوفة من المناهج بالقرار 104، والتربية الدينية إسلامية ومسيحية منفصلتان. الشرح والحلول والنماذج الامتحانية هنا مساعدة مبنية على محاور المنهاج السوري ووحدات الكتب الحقيقية حيث تحققنا منها، ومرتبطة برابط الكتاب الرسمي لكل صف ومادة، ولا تنقل نصوص الكتب حرفيًا؛ النص والحلول الرسمية في الكتاب المرتبط. <a class="inlink" href="https://nccd.gov.sy/book" target="_blank" rel="noopener noreferrer">الكتاب المدرسي الرسمي ↗</a> من مصادره الرسمية هو المرجع الأول دائمًا، وروابط الاستزادة أدناه توصلك إليه.</div>';
    h+=linksHTML();
  }
  else if(S.view==='branch'){
@@ -426,7 +460,7 @@ function render(){
    var c=ctxOf(S);
    h+=backBtn()+'<h1>'+esc(c.unitTitle)+'</h1><p class="lead">'+esc(gradeName(c.grade))+(c.branch?' — '+esc(c.branch):'')+' · '+(c.sem===1?'الفصل الأول':'الفصل الثاني')+' · '+esc(c.subjectName)+'</p>';
    h+='<p><button class="btn alt" id="favToggle">'+(isFav(S)?'⭐ في المفضلة — إزالة':'☆ أضف إلى المفضلة')+'</button></p>';
-   h+='<h2>ماذا تريد؟</h2><div class="grid">';
+   h+='<h2>ماذا تريد؟</h2><p><button class="btn" data-section="explain">📚 شرح دروس الوحدة</button> <button class="btn" data-section="drills">✏️ حل تدريبات الوحدة</button></p><div class="grid">';
    SECTIONS.forEach(function(sec){
      h+='<button class="card" data-section="'+sec.key+'"><span class="ic">'+sec.icon+'</span><span class="t">'+esc(sec.name)+'</span><span class="d">'+esc(sec.desc)+'</span></button>';
    });
@@ -498,7 +532,8 @@ function bind(){
    openUnit(parseKey(e.getAttribute('data-openunit')));
  });});
  document.querySelectorAll('[data-fav]').forEach(function(e){e.addEventListener('click',function(ev){ev.stopPropagation();toggleFav(parseKey(e.getAttribute('data-fav')));});});
- document.querySelectorAll('[data-section]').forEach(function(e){e.addEventListener('click',function(){go({view:'section',section:e.getAttribute('data-section')});});});
+ document.querySelectorAll('[data-section]').forEach(function(e){e.addEventListener('click',function(){go({view:'section',section:e.getAttribute('data-section'),variant:0});});});
+ document.querySelectorAll('[data-regen]').forEach(function(e){e.addEventListener('click',function(){S.variant=(S.variant||0)+1;render();window.scrollTo(0,0);});});
  document.querySelectorAll('[data-sol]').forEach(function(e){e.addEventListener('click',function(){
    var t=document.getElementById(e.getAttribute('data-sol'));
    if(t){var open=t.classList.toggle('open');e.textContent=open?'إخفاء الحل':(S.section==='exam'?'إظهار الحل وسلّم التصحيح':'إظهار الحل');}
