@@ -1,6 +1,8 @@
 /* الأستاذ الافتراضي — المنهاج السوري
-   محتوى تعليمي مساعد أصيل مولّد من قوالب بحسب المادة والصف.
-   لا ينقل نصوص الكتب حرفيًا، وعناوين الوحدات موضوعية عامة. */
+   الشرح والحلول والنماذج الامتحانية مساعدة مبنية على محاور المنهاج ووحدات
+   الكتب الحقيقية حيث تحققنا منها من منصة المناهج السورية الرسمية
+   (sep.edu.sy/books/pdf)، ومرتبطة بروابط الكتب الرسمية لكل صف وفرع.
+   لا ينقل نصوص الكتب حرفيًا؛ النص والحلول الرسمية في الكتاب المرتبط. */
 (function(){
 'use strict';
 var GRADES=[];
@@ -40,6 +42,13 @@ function subjectsFor(grade,branch){
 var UNIT_WORDS=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة'];
 function unitsFor(grade,branch,sem,subjKey){
  var cat=CATALOG[subjKey];if(!cat)return [];
+ var real=(typeof realUnits==='function')?realUnits(grade,branch,subjKey):null;
+ if(real){
+   /* وحدات الكتاب الحقيقية كاملة كما في فهرسه، في الفصلين معًا */
+   return real.map(function(topic,i){
+     return {idx:i,title:'الوحدة '+UNIT_WORDS[i]+': '+topic,topic:topic,real:true};
+   });
+ }
  var base=(sem===1?0:6);
  var shift=(grade-1)%3; /* تنويع بسيط بحسب الصف */
  var out=[];
@@ -48,6 +57,62 @@ function unitsFor(grade,branch,sem,subjKey){
    out.push({idx:i,title:'الوحدة '+UNIT_WORDS[i]+': '+topic,topic:topic});
  }
  return out;
+}
+
+
+/* وحدات حقيقية تحققنا من عناوينها من فهارس الكتب الرسمية على
+   منصة المناهج السورية sep.edu.sy (كتب 2025-2026 / 2026-2027).
+   المفتاح: الصف|الفرع|المادة — حيث لا نتحقق تبقى العناوين موضوعية. */
+var REAL_UNITS={
+ '12|علمي|arabic':['قضايا وطنية وقومية','الغربة والاغتراب','فن الرواية','ظواهر وجدانية','أدب القضايا الاجتماعية','قواعد اللغة'],
+ '12|أدبي|arabic':['قضايا وطنية وقومية','مناهج النقد الأدبي','الغربة والاغتراب','فن الرواية','ظواهر وجدانية','أدب القضايا الاجتماعية'],
+ '11|علمي|arabic':['العصور الأدبية','أغراض شعرية','العربية وتحديات العصر','قضايا وطنية وقومية','فن القصة','قواعد اللغة'],
+ '10|علمي|arabic':['العصور الأدبية','أغراض شعرية','المذاهب الأدبية: الاتباعية','قضايا وطنية وقومية','فن القصة والمقالة','قواعد اللغة'],
+ '10|أدبي|arabic':['العصور الأدبية','أغراض شعرية','المذاهب الأدبية: الاتباعية','قضايا وطنية وقومية','فن القصة والمقالة','قواعد اللغة'],
+ '8||arabic':['المواطنة والانتماء','قيم إنسانية','من فنون النثر','شخصيات ومواقف','نصوص أدبية وشعرية','قواعد اللغة'],
+ '12|أدبي|philosophy':['المنطق: الحدود والقضايا والاستغراق','المنطق: الاستدلال والقياس وجبر المنطق','المغالطات المنطقية وتحليل النص','علم النفس: الشخصية والسلوك','علم الاجتماع: الجماعات والمجتمع','وسائل الإعلام والمجتمع'],
+ '10|علمي|philosophy':['الفلسفة: نشأتها ومعناها ودوافع التفلسف','مهارات التفلسف ووظيفة الفلسفة وأنواع التفكير','مصادر المعرفة وأنماط فاسدة للمعرفة','علم الاجتماع: الجماعات البشرية','علم النفس: الشخصية والسلوك','الفضيلة والقيم'],
+ '9||english':['Work Together to Make it Better','Creativity and Initiatives','A More Comfortable Life','The Future','Reading and Stories','Grammar Review']
+};
+function realUnits(grade,branch,subjKey){
+ return REAL_UNITS[grade+'|'+(branch||'')+'|'+subjKey]||null;
+}
+/* صفحة كتب الصف الرسمية على منصة المناهج السورية — تحققنا فعليًا من
+   بنيتها: sep.edu.sy/books/pdf/c{الصف}/ وللثانوي /e/ علمي و/a/ أدبي. */
+function bookPageUrl(grade,branch){
+ if(grade>=10)return 'https://sep.edu.sy/books/pdf/c'+grade+'/'+(branch==='أدبي'?'a':'e')+'/';
+ return 'https://sep.edu.sy/books/pdf/c'+grade+'/';
+}
+/* روابط PDF مباشرة لكتب تحققنا منها فعليًا من نتائج المنصة الرسمية */
+var DIRECT_BOOKS={
+ '12|علمي|arabic':'https://sep.edu.sy/books/pdf/c12/e/arabic.pdf',
+ '12|أدبي|arabic':'https://sep.edu.sy/books/pdf/c12/a/arabic.pdf',
+ '12|أدبي|philosophy':'https://sep.edu.sy/books/pdf/c12/a/phi2.pdf',
+ '11|علمي|arabic':'https://sep.edu.sy/books/pdf/c11/e/arabic.pdf',
+ '10|علمي|arabic':'https://sep.edu.sy/books/pdf/c10/ae/arabic.pdf',
+ '10|أدبي|arabic':'https://sep.edu.sy/books/pdf/c10/ae/arabic.pdf',
+ '10|علمي|philosophy':'https://sep.edu.sy/books/pdf/c10/e/phi.pdf',
+ '9||english':'https://sep.edu.sy/books/pdf/c9/en.pdf'
+};
+function directBookUrl(grade,branch,subjKey){
+ return DIRECT_BOOKS[grade+'|'+(branch||'')+'|'+subjKey]||null;
+}
+function sourceBoxHTML(ctx,section){
+ var page=bookPageUrl(ctx.grade,ctx.branch);
+ var direct=directBookUrl(ctx.grade,ctx.branch,ctx.subjectKey);
+ var isReal=!!realUnits(ctx.grade,ctx.branch,ctx.subjectKey);
+ var h='<div class="note sourcebox"><b>📕 مصدر هذه الوحدة في المنهاج الحقيقي</b><br>';
+ h+='الكتاب الرسمي لهذه المادة ('+esc(ctx.subjectName)+' — '+esc(gradeName(ctx.grade))+(ctx.branch?' '+esc(ctx.branch):'')+') على منصة المناهج السورية: ';
+ if(direct)h+='<a class="inlink" href="'+direct+'" target="_blank" rel="noopener noreferrer">فتح الكتاب الرسمي PDF مباشرة ↗</a> · ';
+ h+='<a class="inlink" href="'+page+'" target="_blank" rel="noopener noreferrer">صفحة كتب هذا الصف الرسمية ↗</a>';
+ h+='<br>دروس مساعدة بالفيديو: <a class="inlink" href="https://manhajsyria.com/learn" target="_blank" rel="noopener noreferrer">منهاج سورية ↗</a>';
+ if(section==='exam'){
+   h+='<br><b>أين تجد النماذج والأسئلة الرسمية؟</b> تعليمات الامتحانات والمواعيد والنماذج الرسمية تصدر عن <a class="inlink" href="https://moed.gov.sy" target="_blank" rel="noopener noreferrer">وزارة التربية والتعليم ↗</a>، وكتابك الرسمي المرتبط أعلاه هو مرجع أسئلة الوحدة وتدريباتها. هذا النموذج تدريبي على نمط امتحانات المنهاج السوري (أنماط أسئلة المادة وتوزيع علامات المرحلة)، وليس ورقة رسمية.';
+ }else{
+   h+='<br><b>أين تجد النص والحل في الكتاب؟</b> افتح الكتاب الرسمي من الرابط، ثم من فهرس الكتاب (محتويات الكتاب) ابحث عن «'+esc(ctx.topic)+'»'+(isReal?' — وهو عنوان وحدة حقيقي في كتابك':' — وهو محور موضوعي قريب من وحدات كتابك، فطابِقه مع عنوان الوحدة في الفهرس')+'، وستجد النص أو الدرس وتدريباته في نهاية كل درس ووحدة. قارن شرحنا وحلولنا المساعدة بنص الكتاب وحلوله، فالكتاب هو المرجع عند أي اختلاف.';
+ }
+ h+='</div>';
+ return h;
 }
 
 /* مولّد محتوى تعليمي أصيل بحسب نوع المادة */
@@ -122,6 +187,29 @@ function questionsFor(ctx,kind){
  }
  return qs;
 }
+
+/* أسئلة النموذج الامتحاني بأنماط امتحانات المنهاج السوري المعروفة لكل مادة */
+function examQuestions(ctx){
+ var t=ctx.type,topic=ctx.topic,g=ctx.grade;
+ var base=questionsFor(ctx,'drills');
+ var mcq={q:'اختر الإجابة الصحيحة: الفكرة المركزية في وحدة «'+topic+'» هي… أ) حفظ التعاريف دون فهم. ب) فهم المفاهيم الأساسية وتطبيقها. ج) تجاهل الأمثلة والتدريبات. د) الاكتفاء بقراءة العناوين.',
+          s:'الإجابة الصحيحة: ب) فهم المفاهيم الأساسية وتطبيقها؛ لأن أسئلة الامتحان في المنهاج السوري تقيس الفهم والتطبيق لا الحفظ وحده.'};
+ var patterns={
+  math:['مسألة','مسألة تطبيقية','سؤال نظري','صح أم خطأ مع التعليل'],
+  sci:['عرّف','فسّر علميًا (علّل)','قارن','تطبيقات حياتية'],
+  arabic:['نص وفهم واستيعاب','مفردات','قواعد لغوية','تعبير كتابي'],
+  lang:['Vocabulary مفردات','Grammar قواعد','Reading قراءة وفهم','Writing كتابة'],
+  social:['أفكار رئيسة','مصطلحات','علّل','تطبيق وربط بالواقع'],
+  religion:['قيم ومعانٍ','نصوص','مواقف وسلوك','تأمل ومناقشة'],
+  info:['مصطلحات','خطوات عملية','أخطاء شائعة','مهمة عملية'],
+  art:['مفاهيم','خطوات تنفيذ','أمثلة من التراث','تقييم وتطوير']
+ };
+ var labels=patterns[t]||patterns.social;
+ var out=[mcq];
+ base.forEach(function(item,i){out.push({q:item.q,s:item.s,label:labels[i%labels.length]});});
+ out[0].label='اختيار من متعدد';
+ return out;
+}
 function sectionHTML(ctx,section){
  var topic=ctx.topic,ideas=ideasFor(ctx.type,topic),ex=exampleFor(ctx);
  var head='<div class="kv"><span>'+esc(gradeName(ctx.grade))+(ctx.branch?' — '+esc(ctx.branch):'')+'</span><span>'+(ctx.sem===1?'الفصل الأول':'الفصل الثاني')+'</span><span>'+esc(ctx.subjectName)+'</span><span>'+esc(ctx.unitTitle)+'</span></div>';
@@ -130,7 +218,8 @@ function sectionHTML(ctx,section){
    h+='<h3>أهداف التعلم</h3><ul class="tight"><li>أن تفهم المفاهيم الأساسية في «'+esc(topic)+'» وتشرحها بأسلوبك.</li><li>أن تطبّق ما تعلمته في أمثلة وتدريبات متنوعة.</li><li>أن تربط الدرس بحياتك وبما درسته في الوحدات السابقة.</li></ul>';
    h+='<h3>الأفكار الرئيسية</h3><ol class="tight">'+ideas.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ol>';
    h+='<h3>مثال محلول خطوة خطوة</h3><div class="q"><div class="qt">'+esc(ex.q)+'</div><ol class="tight">'+ex.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol></div>';
-   h+='<div class="note"><b>تنبيه للطالب والأستاذ:</b> هذا شرح مساعد أصيل يلخّص محاور الوحدة ويهيّئ للفهم، ولا يغني عن نص <a class="inlink" href="https://nccd.gov.sy/book" target="_blank" rel="noopener noreferrer">الكتاب المدرسي الرسمي ↗</a> وتدريباته. اقرأ الدرس في كتابك من مصدره الرسمي، أو من <a class="inlink" href="https://sep.edu.sy" target="_blank" rel="noopener noreferrer">منصة المناهج السورية ↗</a>، ثم عد إلى هذا الشرح للمراجعة والتثبيت. المصادر الرسمية هي المرجع عند أي اختلاف.</div>';
+   h+='<div class="note"><b>تنبيه للطالب والأستاذ:</b> هذا شرح مساعد مبني على محاور المنهاج السوري ووحدة كتابك، يهيّئ للفهم ويربطك بمصدره، ولا يغني عن نص الكتاب المدرسي الرسمي وتدريباته. اقرأ الدرس في كتابك من الرابط الرسمي أدناه، ثم عد إلى هذا الشرح للمراجعة والتثبيت. المصادر الرسمية هي المرجع عند أي اختلاف.</div>';
+   h+=sourceBoxHTML(ctx,'explain');
    h+='<h3>خلاصة الوحدة</h3><p>أهم ما يجب أن يبقى معك من «'+esc(topic)+'»: المفاهيم الأساسية، القاعدة أو الفكرة المركزية، ومثال واحد محلول تستطيع إعادة حله وحدك. إذا قدرت على شرح الوحدة لزميلك دون النظر إلى الكتاب، فقد أتقنتها.</p>';
    return h;
  }
@@ -142,10 +231,12 @@ function sectionHTML(ctx,section){
    qs.forEach(function(item,i){
      h2+='<div class="q"><div class="qt">السؤال '+(i+1)+': '+esc(item.q)+'</div><button class="btn alt" data-sol="sol-'+section+'-'+i+'">إظهار الحل</button><div class="sol" id="sol-'+section+'-'+i+'"><span class="st">الحل:</span> '+esc(item.s)+'</div></div>';
    });
+   h2+='<div class="note">هذه حلول مساعدة على نمط تدريبات الوحدة في كتابك؛ قارنها دائمًا بتدريبات الكتاب الرسمي وحلولها المعتمدة من معلمك.</div>';
+   h2+=sourceBoxHTML(ctx,section);
    return h2;
  }
  /* exam */
- var eq=questionsFor(ctx,'drills').slice(0,4);
+ var eq=examQuestions(ctx);
  var total=ctx.grade>=10?200:(ctx.grade>=7?100:50);
  var per=Math.floor(total/eq.length);
  var h3=head+'<h2>نموذج امتحاني — '+esc(ctx.unitTitle)+'</h2>';
@@ -153,9 +244,10 @@ function sectionHTML(ctx,section){
  h3+='<p>أجب عن الأسئلة الآتية كلها، واكتب بخط واضح ومرتب. راجع إجاباتك قبل التسليم.</p>';
  eq.forEach(function(item,i){
    var marks=(i===eq.length-1)?(total-per*(eq.length-1)):per;
-   h3+='<div class="q"><span class="marks">'+marks+' علامة</span><div class="qt">السؤال '+(i+1)+': '+esc(item.q)+'</div><button class="btn alt" data-sol="sol-exam-'+i+'">إظهار الحل وسلّم التصحيح</button><div class="sol" id="sol-exam-'+i+'"><span class="st">الحل النموذجي:</span> '+esc(item.s)+'<br><span class="st">سلّم التصحيح:</span> تُوزع علامات هذا السؤال ('+marks+') على عناصر الإجابة بالتساوي تقريبًا، ويُخصم جزء من العلامة عند نقص عنصر أو خطأ في خطوة، ولا يُخصم مرتين عن الخطأ نفسه.</div></div>';
+   h3+='<div class="q"><span class="marks">'+marks+' علامة</span>'+(item.label?'<span class="badge">'+esc(item.label)+'</span> ':'')+'<div class="qt">السؤال '+(i+1)+': '+esc(item.q)+'</div><button class="btn alt" data-sol="sol-exam-'+i+'">إظهار الحل وسلّم التصحيح</button><div class="sol" id="sol-exam-'+i+'"><span class="st">الحل النموذجي:</span> '+esc(item.s)+'<br><span class="st">سلّم التصحيح:</span> تُوزع علامات هذا السؤال ('+marks+') على عناصر الإجابة بالتساوي تقريبًا، ويُخصم جزء من العلامة عند نقص عنصر أو خطأ في خطوة، ولا يُخصم مرتين عن الخطأ نفسه.</div></div>';
  });
- h3+='<div class="note">نموذج تدريبي مساعد على نمط أسئلة الوحدة، وليس ورقة امتحان رسمية. توزيع العلامات تقريبي للتدريب والمراجعة الذاتية، والمرجع المعتمد هو <a class="inlink" href="https://nccd.gov.sy/book" target="_blank" rel="noopener noreferrer">الكتاب المدرسي الرسمي ↗</a> وتعليمات <a class="inlink" href="https://moed.gov.sy" target="_blank" rel="noopener noreferrer">وزارة التربية والتعليم ↗</a>.</div>';
+ h3+='<div class="note">نموذج تدريبي على نمط امتحانات المنهاج السوري لهذه المادة والمرحلة (اختيار من متعدد وأنماط أسئلة المادة المعروفة وتوزيع علامات المرحلة)، مبني على وحدة كتابك، وليس ورقة امتحان رسمية. المرجع المعتمد هو الكتاب المدرسي الرسمي وتعليمات وزارة التربية والتعليم.</div>';
+ h3+=sourceBoxHTML(ctx,'exam');
  return h3;
 }
 
@@ -287,7 +379,7 @@ function render(){
      });
      h+='</div>';
    });
-   h+='<div class="note">المحتوى هنا شرح مساعد أصيل يلخّص محاور الوحدات ويدرّبك على نمط الأسئلة، ولا ينقل نصوص الكتب حرفيًا. <a class="inlink" href="https://nccd.gov.sy/book" target="_blank" rel="noopener noreferrer">الكتاب المدرسي الرسمي ↗</a> من مصادره الرسمية هو المرجع الأول دائمًا، وروابط الاستزادة أدناه توصلك إليه.</div>';
+   h+='<div class="note">الشرح والحلول والنماذج الامتحانية هنا مساعدة مبنية على محاور المنهاج السوري ووحدات الكتب الحقيقية حيث تحققنا منها، ومرتبطة برابط الكتاب الرسمي لكل صف ومادة، ولا تنقل نصوص الكتب حرفيًا؛ النص والحلول الرسمية في الكتاب المرتبط. <a class="inlink" href="https://nccd.gov.sy/book" target="_blank" rel="noopener noreferrer">الكتاب المدرسي الرسمي ↗</a> من مصادره الرسمية هو المرجع الأول دائمًا، وروابط الاستزادة أدناه توصلك إليه.</div>';
    h+=linksHTML();
  }
  else if(S.view==='branch'){
@@ -316,6 +408,7 @@ function render(){
      h+='<button class="card" data-openunit="'+esc(unitKey(o))+'"><span class="fav" data-fav="'+esc(unitKey(o))+'" title="المفضلة">'+(isFav(o)?'⭐':'☆')+'</span><span class="t">'+esc(u.title)+'</span><span class="d">شرح · حل تدريبات · نموذج امتحاني · تدريبات إضافية</span></button>';
    });
    h+='</div>';
+   h+=sourceBoxHTML(c0,'units');
    h+=linksHTML();
  }
  else if(S.view==='unit'){
@@ -327,6 +420,7 @@ function render(){
      h+='<button class="card" data-section="'+sec.key+'"><span class="ic">'+sec.icon+'</span><span class="t">'+esc(sec.name)+'</span><span class="d">'+esc(sec.desc)+'</span></button>';
    });
    h+='</div>';
+   h+=sourceBoxHTML(c,'unit');
    h+=linksHTML();
  }
  else if(S.view==='section'){
