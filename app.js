@@ -266,8 +266,13 @@ function sectionHTML(ctx,section){
    var title=section==='drills'?'حل تدريبات الوحدة':'تدريبات إضافية مع الحلول';
    var intro=section==='drills'?'تدريبات على نمط أسئلة الوحدة مع حلول نموذجية. حاول بنفسك أولًا، ثم اضغط «إظهار الحل» وقارن.':'تدريبات إضافية لتثبيت الفهم وتوسيعه، مع حلولها. حاول بنفسك أولًا، ثم اضغط «إظهار الحل» وقارن.';
    var h2=head+'<h2>'+title+'</h2><p>'+intro+'</p><p><span class="badge">المجموعة رقم '+((ctx.variant||0)+1)+'</span> <button class="btn" data-regen="'+section+'">🔄 تدريبات جديدة</button></p>';
-   qs.forEach(function(item,i){
-     h2+='<div class="q"><div class="qt">السؤال '+(i+1)+': '+esc(item.q)+'</div><button class="btn alt" data-sol="sol-'+section+'-'+i+'">إظهار الحل</button><div class="sol" id="sol-'+section+'-'+i+'"><span class="st">الحل:</span> '+esc(item.s)+'</div></div>';
+   var savedAns=store('vt-answers')||{};
+    qs.forEach(function(item,i){
+     var akey=[ctx.grade,ctx.branch||'',ctx.sem,ctx.subjectKey,ctx.unitIdx,section,i].join('|');
+     var prev=savedAns[akey];
+     h2+='<div class="q"><div class="qt">السؤال '+(i+1)+': '+esc(item.q)+'</div><button class="btn alt" data-sol="sol-'+section+'-'+i+'">إظهار الحل</button><div class="sol" id="sol-'+section+'-'+i+'"><span class="st">الحل:</span> '+esc(item.s)+'</div>'
+       +'<div class="selfcheck"><span>بعد ما تجاوب وتقارن:</span><button data-selfcheck="'+esc(akey)+'|ok">✅ أجبت صح</button><button data-selfcheck="'+esc(akey)+'|review">🔁 أحتاج مراجعة</button>'
+       +(prev?'<span class="done">'+(prev==='ok'?'✅ محفوظ: أجبت صح':'🔁 محفوظ: تحتاج مراجعة')+'</span>':'')+'</div></div>';
    });
    h2+='<div class="note">هذه حلول مساعدة على نمط تدريبات الوحدة في كتابك؛ قارنها دائمًا بتدريبات الكتاب الرسمي وحلولها المعتمدة من معلمك.</div>';
    h2+=sourceBoxHTML(ctx,section);
@@ -280,10 +285,15 @@ function sectionHTML(ctx,section){
  var h3=head+'<h2>نموذج امتحاني — '+esc(ctx.unitTitle)+'</h2><p><span class="badge">النموذج رقم '+((ctx.variant||0)+1)+'</span> <button class="btn" data-regen="exam">🔄 نموذج جديد</button></p><p class="lead">كل ضغطة على «نموذج جديد» تولّد أسئلة وأرقامًا مختلفة على الوحدة نفسها.</p>';
  h3+='<div class="kv"><span>المادة: '+esc(ctx.subjectName)+'</span><span>العلامة الكاملة: '+total+'</span><span>المدة: '+(ctx.grade>=10?'ساعتان':(ctx.grade>=7?'ساعة ونصف':'ساعة واحدة'))+'</span></div>';
  h3+='<p>أجب عن الأسئلة الآتية كلها، واكتب بخط واضح ومرتب. راجع إجاباتك قبل التسليم.</p>';
- eq.forEach(function(item,i){
-   var marks=(i===eq.length-1)?(total-per*(eq.length-1)):per;
-   h3+='<div class="q"><span class="marks">'+marks+' علامة</span>'+(item.label?'<span class="badge">'+esc(item.label)+'</span> ':'')+'<div class="qt">السؤال '+(i+1)+': '+esc(item.q)+'</div><button class="btn alt" data-sol="sol-exam-'+i+'">إظهار الحل وسلّم التصحيح</button><div class="sol" id="sol-exam-'+i+'"><span class="st">الحل النموذجي:</span> '+esc(item.s)+'<br><span class="st">سلّم التصحيح:</span> تُوزع علامات هذا السؤال ('+marks+') على عناصر الإجابة بالتساوي تقريبًا، ويُخصم جزء من العلامة عند نقص عنصر أو خطأ في خطوة، ولا يُخصم مرتين عن الخطأ نفسه.</div></div>';
- });
+   eq.forEach(function(item,i){
+    var marks=(i===eq.length-1)?(total-per*(eq.length-1)):per;
+    var mcqHtml='';
+    if(i===0){mcqHtml='<div class="mcq" role="group" aria-label="خيارات الإجابة">'
+      +'<button data-mcq="0">أ) حفظ التعاريف دون فهم</button><button data-mcq="1">ب) فهم المفاهيم الأساسية وتطبيقها</button>'
+      +'<button data-mcq="2">ج) تجاهل الأمثلة والتدريبات</button><button data-mcq="3">د) الاكتفاء بقراءة العناوين</button></div>'
+      +'<div class="feedback" id="mcqFeedback" aria-live="polite"></div>';}
+    h3+='<div class="q"><span class="marks">'+marks+' علامة</span>'+(item.label?'<span class="badge">'+esc(item.label)+'</span> ':'')+'<div class="qt">السؤال '+(i+1)+': '+esc(item.q)+'</div>'+mcqHtml+'<button class="btn alt" data-sol="sol-exam-'+i+'">إظهار الحل وسلّم التصحيح</button><div class="sol" id="sol-exam-'+i+'"><span class="st">الحل النموذجي:</span> '+esc(item.s)+'<br><span class="st">سلّم التصحيح:</span> تُوزع علامات هذا السؤال ('+marks+') على عناصر الإجابة بالتساوي تقريبًا، ويُخصم جزء من العلامة عند نقص عنصر أو خطأ في خطوة، ولا يُخصم مرتين عن الخطأ نفسه.</div></div>';
+  });
  h3+='<div class="note">نموذج تدريبي على نمط امتحانات المنهاج السوري لهذه المادة والمرحلة (اختيار من متعدد وأنماط أسئلة المادة المعروفة وتوزيع علامات المرحلة)، مبني على وحدة كتابك، وليس ورقة امتحان رسمية. المرجع المعتمد هو الكتاب المدرسي الرسمي وتعليمات وزارة التربية والتعليم.</div>';
  h3+=sourceBoxHTML(ctx,'exam');
  return h3;
@@ -325,21 +335,24 @@ var SECTIONS=[
 var S={view:'home',grade:null,branch:null,sem:null,subjectKey:null,unitIdx:null,section:null,query:'',variant:0};
 var stack=[];
 function clone(o){return JSON.parse(JSON.stringify(o));}
-function go(patch){stack.push(clone(S));for(var k in patch)S[k]=patch[k];render();window.scrollTo(0,0);}
-function back(){if(stack.length){S=stack.pop();render();window.scrollTo(0,0);}}
-function goHome(){stack=[];S={view:'home',grade:null,branch:null,sem:null,subjectKey:null,unitIdx:null,section:null,query:'',variant:0};render();window.scrollTo(0,0);}
+var suppressPop=false;
+function saveProgress(){if(S.view==='home')return;try{store('vt-progress',{S:clone(S),stack:clone(stack)});}catch(e){}}
+function go(patch){stack.push(clone(S));for(var k in patch)S[k]=patch[k];try{history.pushState({vt:stack.length},'');}catch(e){}render();window.scrollTo(0,0);}
+function back(){if(stack.length){S=stack.pop();render();window.scrollTo(0,0);return true;}return false;}
+window.addEventListener('popstate',function(){if(suppressPop){suppressPop=false;return;}if(stack.length){S=stack.pop();render();window.scrollTo(0,0);}});
+function goHome(){stack=[];S={view:'home',grade:null,branch:null,sem:null,subjectKey:null,unitIdx:null,section:null,query:'',variant:0};try{history.pushState({vt:0},'');}catch(e){}render();window.scrollTo(0,0);}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
-var settings=store('vt-settings')||{dark:false,fs:19};
+var settings=store('vt-settings');if(!settings||typeof settings!=='object')settings={dark:false,fs:19};settings.fs=Math.min(26,Math.max(15,+settings.fs||19));settings.dark=!!settings.dark;
 function applySettings(){document.body.classList.toggle('dark',!!settings.dark);document.documentElement.style.setProperty('--fs',settings.fs+'px');store('vt-settings',settings);}
-function favs(){return store('vt-favs')||[];}
-function recent(){return store('vt-recent')||[];}
+function favs(){var f=store('vt-favs');return Array.isArray(f)?f.filter(function(x){return typeof x==='string';}):[];}
+function recent(){var r=store('vt-recent');return Array.isArray(r)?r.filter(function(x){return x&&x.grade&&x.subjectKey;}):[];}
 function unitKey(o){return [o.grade,o.branch||'',o.sem,o.subjectKey,o.unitIdx].join('|');}
 function ctxOf(o){
  var subs=subjectsFor(o.grade,o.branch),sub=null;
  subs.forEach(function(s){if(s.key===o.subjectKey)sub=s;});
  var units=unitsFor(o.grade,o.branch,o.sem,o.subjectKey);
- var u=units[o.unitIdx]||units[0];
- return {grade:o.grade,branch:o.branch,sem:o.sem,subjectKey:o.subjectKey,subjectName:sub?sub.name:'',type:sub?sub.type:'social',unitIdx:o.unitIdx,unitTitle:u?u.title:'',topic:u?u.topic:'',variant:o.variant||0};
+ var ui=Math.min(Math.max(0,o.unitIdx||0),Math.max(0,units.length-1));var u=units[ui]||{title:'',topic:''};
+ return {grade:o.grade,branch:o.branch,sem:o.sem,subjectKey:o.subjectKey,subjectName:sub?sub.name:'',type:sub?sub.type:'social',unitIdx:ui,unitTitle:u?u.title:'',topic:u?u.topic:'',variant:o.variant||0};
 }
 function pushRecent(o){
  var k=unitKey(o),r=recent().filter(function(x){return unitKey(x)!==k;});
@@ -376,10 +389,12 @@ function searchIndex(){
  return out;
 }
 var INDEX=null;
+function normAr(s){return String(s||'').replace(/[ً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim();}
 function doSearch(q){
- q=(q||'').trim();if(!q)return [];
+ q=normAr(q);if(!q)return [];
  if(!INDEX)INDEX=searchIndex();
- return INDEX.filter(function(x){return x.text.indexOf(q)>=0;}).slice(0,40);
+ var words=q.split(/\s+/);
+ return INDEX.filter(function(x){var t=normAr(x.text);return words.every(function(w){return t.indexOf(w)>=0;});}).slice(0,40);
 }
 function crumbsHTML(){
  var parts=[{label:'الرئيسية',act:'home'}];
@@ -400,12 +415,16 @@ function crumbGo(act){
  if(act==='sem'){go({view:'subjects',subjectKey:null,unitIdx:null,section:null});return;}
  if(act==='subject'){go({view:'units',unitIdx:null,section:null});return;}
  if(act==='unit'){go({view:'unit',section:null});return;}
+ if(act==='section'||act==='favs'||act==='search'){render();window.scrollTo(0,0);return;}
+ if(act==='section'||act==='favs'||act==='search'){render();window.scrollTo(0,0);return;}
+ if(act==='section'||act==='favs'||act==='search'){render();window.scrollTo(0,0);return;}
+ if(act==='section'||act==='favs'||act==='search'){render();window.scrollTo(0,0);return;}
 }
-function backBtn(){return stack.length?'<button class="backbtn" id="backBtn">→ رجوع</button>':'';}
+function backBtn(bottom){return stack.length?'<button class="backbtn'+(bottom?' bottom-back':'')+'" data-back="1">→ رجوع</button>':'';}
 function render(){
  applySettings();
  document.getElementById('topbar').innerHTML=
-  '<button class="logo" id="logoBtn"><img src="icons/icon-192.png" alt="">الأستاذ الافتراضي</button><span class="sp"></span>'+
+  '<button class="logo" id="logoBtn"><img src="icons/icon-192.png" alt=""><span>الأستاذ الافتراضي<br><span class="idea">فكرة Samuel Samaan</span></span></button><span class="sp"></span>'+
   '<button class="tbtn" id="favBtn">⭐ المفضلة</button>'+
   '<button class="tbtn" id="fontMinus" title="تصغير الخط">أ−</button>'+
   '<button class="tbtn" id="fontPlus" title="تكبير الخط">أ+</button>'+
@@ -415,6 +434,14 @@ function render(){
  if(S.view==='home'){
    h+='<h1>أهلًا بك في الأستاذ الافتراضي</h1><p class="lead">معينك في المنهاج السوري من الصف الأول حتى الثالث الثانوي: اختر الصف، ثم الفصل، ثم المادة، ثم الوحدة، واطلب الشرح أو حل التدريبات أو نموذجًا امتحانيًا أو تدريبات إضافية مع الحلول.</p>';
    h+='<div class="searchbox"><input id="searchInput" type="search" placeholder="ابحث عن مادة أو وحدة أو موضوع… مثال: رياضيات، الكسور، الفلسفة" value="'+esc(S.query||'')+'"><button class="btn" id="searchBtn">بحث</button></div>';
+   var prog=store('vt-progress');
+   if(prog&&prog.S&&prog.S.view&&prog.S.view!=='home'&&prog.S.grade){h+='<p><button class="btn" id="continueBtn">▶ أكمل من حيث توقفت</button></p>';}
+   var prog=store('vt-progress');
+   if(prog&&prog.S&&prog.S.view&&prog.S.view!=='home'&&prog.S.grade){h+='<p><button class="btn" id="continueBtn">▶ أكمل من حيث توقفت</button></p>';}
+   var prog=store('vt-progress');
+   if(prog&&prog.S&&prog.S.view&&prog.S.view!=='home'&&prog.S.grade){h+='<p><button class="btn" id="continueBtn">▶ أكمل من حيث توقفت</button></p>';}
+   var prog=store('vt-progress');
+   if(prog&&prog.S&&prog.S.view&&prog.S.view!=='home'&&prog.S.grade){h+='<p><button class="btn" id="continueBtn">▶ أكمل من حيث توقفت</button></p>';}
    var r=recent();
    if(r.length){h+='<h2>آخر ما فتحته</h2><div class="grid">'+r.map(unitCardHTML).join('')+'</div>';}
    ['ابتدائي','إعدادي','ثانوي'].forEach(function(st){
@@ -440,7 +467,7 @@ function render(){
  else if(S.view==='subjects'){
    h+=backBtn()+'<h1>مواد '+esc(gradeName(S.grade))+(S.branch?' — '+esc(S.branch):'')+'</h1><p class="lead">'+(S.sem===1?'الفصل الأول':'الفصل الثاني')+' · اختر المادة:</p><div class="grid">';
    subjectsFor(S.grade,S.branch).forEach(function(sub){
-     h+='<button class="card" data-subject="'+sub.key+'"><span class="ic">'+sub.icon+'</span><span class="t">'+esc(sub.name)+'</span><span class="badge">6 وحدات</span></button>';
+     h+='<button class="card" data-subject="'+sub.key+'"><span class="ic">'+sub.icon+'</span><span class="t">'+esc(sub.name)+'</span><span class="badge">'+unitsFor(S.grade,S.branch,S.sem,sub.key).length+' وحدات</span></button>';
    });
    h+='</div>';
    h+=linksHTML();
@@ -489,7 +516,9 @@ function render(){
    if(!res.length)h+='<div class="empty">لا نتائج مطابقة. جرّب كلمة أقصر أو اسم مادة، مثال: رياضيات، علوم، تاريخ.</div>';
    else h+='<p class="lead">'+res.length+' نتيجة:</p><div class="grid">'+res.map(unitCardHTML).join('')+'</div>';
  }
+ if(S.view!=='home'&&stack.length)h+=backBtn(true);
  app.innerHTML=h;
+ saveProgress();
  bind();
 }
 function plainLesson(){
@@ -501,7 +530,11 @@ function plainLesson(){
 function bind(){
  function on(id,fn){var e=document.getElementById(id);if(e)e.addEventListener('click',fn);}
  on('logoBtn',goHome);
- on('backBtn',back);
+ on('continueBtn',function(){var p=store('vt-progress');if(p&&p.S){S=p.S;stack=Array.isArray(p.stack)?p.stack:[];render();window.scrollTo(0,0);}});
+ on('continueBtn',function(){var p=store('vt-progress');if(p&&p.S){S=p.S;stack=Array.isArray(p.stack)?p.stack:[];render();window.scrollTo(0,0);}});
+ on('continueBtn',function(){var p=store('vt-progress');if(p&&p.S){S=p.S;stack=Array.isArray(p.stack)?p.stack:[];render();window.scrollTo(0,0);}});
+ on('continueBtn',function(){var p=store('vt-progress');if(p&&p.S){S=p.S;stack=Array.isArray(p.stack)?p.stack:[];render();window.scrollTo(0,0);}});
+ document.querySelectorAll('[data-back]').forEach(function(e){e.addEventListener('click',function(){if(stack.length){suppressPop=true;try{history.back();}catch(err){suppressPop=false;}back();}});});
  on('favBtn',function(){go({view:'favs'});});
  on('darkBtn',function(){settings.dark=!settings.dark;applySettings();render();});
  on('fontPlus',function(){settings.fs=Math.min(26,settings.fs+1);applySettings();});
@@ -514,7 +547,7 @@ function bind(){
    a.download='الأستاذ-الافتراضي-درس.txt';document.body.appendChild(a);a.click();
    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
  });
- function doSearchUI(){var i=document.getElementById('searchInput');var q=i?i.value:'';go({view:'search',query:q});}
+ function doSearchUI(){var i=document.getElementById('searchInput');var q=i?i.value.trim():'';if(!q){if(i)i.focus();return;}go({view:'search',query:q});}
  on('searchBtn',doSearchUI);
  var si=document.getElementById('searchInput');
  if(si)si.addEventListener('keydown',function(e){if(e.key==='Enter')doSearchUI();});
@@ -537,6 +570,18 @@ function bind(){
  document.querySelectorAll('[data-sol]').forEach(function(e){e.addEventListener('click',function(){
    var t=document.getElementById(e.getAttribute('data-sol'));
    if(t){var open=t.classList.toggle('open');e.textContent=open?'إخفاء الحل':(S.section==='exam'?'إظهار الحل وسلّم التصحيح':'إظهار الحل');}
+ });});
+ document.querySelectorAll('[data-mcq]').forEach(function(e){e.addEventListener('click',function(){
+   var pick=+e.getAttribute('data-mcq'),fb=document.getElementById('mcqFeedback');
+   document.querySelectorAll('[data-mcq]').forEach(function(b){b.classList.remove('right','wrong');});
+   if(pick===1){e.classList.add('right');if(fb){fb.className='feedback ok';fb.textContent='✅ إجابة صحيحة، أحسنت! فهم المفاهيم وتطبيقها هو الأساس.';}}
+   else{e.classList.add('wrong');var right=document.querySelectorAll('[data-mcq]')[1];if(right)right.classList.add('right');
+     if(fb){fb.className='feedback no';fb.textContent='❌ إجابة غير صحيحة. الصحيحة هي ب) فهم المفاهيم الأساسية وتطبيقها.';}}
+   var ans=store('vt-answers')||{};ans[[S.grade,S.branch||'',S.sem,S.subjectKey,S.unitIdx,'exam-mcq'].join('|')]=pick===1?'ok':'review';store('vt-answers',ans);
+ });});
+ document.querySelectorAll('[data-selfcheck]').forEach(function(e){e.addEventListener('click',function(){
+   var raw=e.getAttribute('data-selfcheck'),cut=raw.lastIndexOf('|'),key=raw.slice(0,cut),val=raw.slice(cut+1);
+   var ans=store('vt-answers')||{};ans[key]=val;store('vt-answers',ans);render();
  });});
 }
 window.__VT={GRADES:GRADES,subjectsFor:subjectsFor,unitsFor:unitsFor,sectionHTML:sectionHTML,ctxOf:ctxOf,doSearch:doSearch,searchIndex:searchIndex,SECTIONS:SECTIONS,RESOURCE_LINKS:RESOURCE_LINKS,linksHTML:linksHTML,getState:function(){return clone(S);}};
