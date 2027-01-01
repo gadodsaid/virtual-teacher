@@ -1,0 +1,25 @@
+name: unpack-temp
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack deploy zip at root
+        run: |
+          set -e
+          ZIP=$(ls *.zip | head -n 1)
+          rm -rf /tmp/unpack && mkdir -p /tmp/unpack
+          unzip -o -q "$ZIP" -d /tmp/unpack
+          count=$(find /tmp/unpack -mindepth 1 -maxdepth 1 | wc -l)
+          only=$(find /tmp/unpack -mindepth 1 -maxdepth 1)
+          if [ "$count" -eq 1 ] && [ -d "$only" ]; then cp -a "$only"/. .; else cp -a /tmp/unpack/. .; fi
+          rm -f "$ZIP"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "نشر الحزمة وفكها في الجذر"
+          git push
