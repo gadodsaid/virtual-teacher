@@ -424,7 +424,7 @@ function backBtn(bottom){return stack.length?'<button class="backbtn'+(bottom?' 
 function render(){
  applySettings();
  document.getElementById('topbar').innerHTML=
-  '<button class="logo" id="logoBtn"><img src="icons/icon-192.png" alt=""><span>الأستاذ الافتراضي<br><span class="idea">فكرة Samuel Samaan · الإصدار ١٠</span></span></button><span class="sp"></span>'+
+  '<button class="logo" id="logoBtn"><img src="icons/icon-192.png" alt=""><span>الأستاذ الافتراضي<br><span class="idea">فكرة Samuel Samaan · الإصدار ١١</span></span></button><span class="sp"></span>'+
   '<button class="tbtn" id="favBtn">⭐ المفضلة</button>'+
   '<button class="tbtn" id="fontMinus" title="تصغير الخط">أ−</button>'+
   '<button class="tbtn" id="fontPlus" title="تكبير الخط">أ+</button>'+

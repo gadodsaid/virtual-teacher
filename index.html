@@ -9,14 +9,101 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
+<div id="shareUpdateBar" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 12px;background:#e3eff9;border-bottom:1px solid #cfe0ee;font-family:'Segoe UI',Tahoma,Arial,sans-serif">
+<button id="shareAppBtn" type="button" style="background:#0b5fa5;color:#fff;border:1px solid #0a4a82;border-radius:11px;padding:9px 18px;font-family:inherit;font-size:17px;font-weight:700;line-height:1.5;cursor:pointer">🔗 مشاركة التطبيق</button>
+<button id="checkUpdateBtn" type="button" style="background:#fff;color:#0a4a82;border:1px solid #0b5fa5;border-radius:11px;padding:9px 18px;font-family:inherit;font-size:17px;font-weight:700;line-height:1.5;cursor:pointer">تحقق من التحديثات</button>
+<span id="shareUpdateStatus" role="status" aria-live="polite" style="color:#17324a;font-size:16px;font-weight:700;line-height:1.5;word-break:break-all"></span>
+</div>
+<div id="updateBanner" hidden style="display:none;text-align:center;padding:12px;background:#fff7e2;border-bottom:1px solid #f0d48a;color:#5c4a10;font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:17px;font-weight:700;line-height:1.6">
+<span>يوجد إصدار جديد</span>
+<button id="updateNowBtn" type="button" style="background:#0b5fa5;color:#fff;border:1px solid #0a4a82;border-radius:11px;padding:8px 18px;margin-inline-start:10px;font-family:inherit;font-size:17px;font-weight:700;line-height:1.5;cursor:pointer">حدّث الآن</button>
+</div>
 <header id="topbar"></header>
 <nav id="crumbs" aria-label="مسار التنقل"></nav>
 <main id="app"></main>
-<footer class="foot">الأستاذ الافتراضي · محتوى تعليمي مساعد أصيل، لا ينقل نصوص الكتب حرفيًا · راجع <a href="https://nccd.gov.sy/book" target="_blank" rel="noopener noreferrer">كتابك المدرسي الرسمي ↗</a> دائمًا، فالمصادر الرسمية هي المرجع · فكرة Samuel Samaan · الإصدار ١٠</footer>
-<script src="app.js?v=10"></script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<footer class="foot">الأستاذ الافتراضي · محتوى تعليمي مساعد أصيل، لا ينقل نصوص الكتب حرفيًا · راجع <a href="https://nccd.gov.sy/book" target="_blank" rel="noopener noreferrer">كتابك المدرسي الرسمي ↗</a> دائمًا، فالمصادر الرسمية هي المرجع · فكرة Samuel Samaan · الإصدار ١١</footer>
+<script src="app.js?v=11"></script>
+<script>
+(function(){
+var APP_TITLE='الأستاذ الافتراضي';
+var APP_TEXT='الأستاذ الافتراضي — المنهاج السوري';
+var APP_URL='https://gadodsaid.github.io/virtual-teacher/';
+var shareBtn=document.getElementById('shareAppBtn');
+var checkBtn=document.getElementById('checkUpdateBtn');
+var updateBtn=document.getElementById('updateNowBtn');
+var statusEl=document.getElementById('shareUpdateStatus');
+var banner=document.getElementById('updateBanner');
+var shareLabel=shareBtn?shareBtn.textContent:'🔗 مشاركة التطبيق';
+function setStatus(t){if(statusEl)statusEl.textContent=t||'';}
+function showLink(){setStatus(APP_URL);}
+function copyLink(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(APP_URL).then(function(){
+      if(shareBtn){shareBtn.textContent='✓ نُسخ الرابط';setTimeout(function(){shareBtn.textContent=shareLabel;},2000);}
+      setStatus('✓ نُسخ الرابط');
+    }).catch(function(){showLink();});
+  }
+  showLink();return Promise.resolve();
+}
+if(shareBtn)shareBtn.addEventListener('click',function(){
+  if(navigator.share){
+    var p;
+    try{p=navigator.share({title:APP_TITLE,text:APP_TEXT,url:APP_URL});}catch(e){if(e&&e.name==='AbortError')return;copyLink();return;}
+    if(p&&p.catch)p.catch(function(e){if(e&&e.name==='AbortError')return;copyLink();});
+  }else{copyLink();}
+});
+var registrationRef=null,waitingWorker=null,updateRequested=false,refreshing=false,setupDone=false;
+var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+function reloadOnce(){if(refreshing)return;refreshing=true;window.location.reload();}
+function showUpdate(worker){if(worker)waitingWorker=worker;if(banner){banner.hidden=false;banner.style.display='block';}setStatus('يوجد إصدار جديد');}
+function watchInstalling(reg){
+  var installing=reg&&reg.installing;if(!installing)return;
+  var onState=function(){
+    if((installing.state==='installed'||installing.state==='activated')&&hadController)showUpdate((reg&&reg.waiting)||installing);
+  };
+  if(installing.addEventListener)installing.addEventListener('statechange',onState);
+  onState();
+}
+function setupRegistration(reg){
+  registrationRef=reg;
+  if(!reg||setupDone)return reg;setupDone=true;
+  if(reg.waiting&&hadController)showUpdate(reg.waiting);
+  if(reg.addEventListener)reg.addEventListener('updatefound',function(){watchInstalling(reg);});
+  else reg.onupdatefound=function(){watchInstalling(reg);};
+  return reg;
+}
+function ensureRegistration(){
+  if(registrationRef)return Promise.resolve(registrationRef);
+  if(!('serviceWorker' in navigator))return Promise.resolve(null);
+  return navigator.serviceWorker.register('sw.js').then(setupRegistration);
+}
+if('serviceWorker' in navigator){
+  if(navigator.serviceWorker.addEventListener)navigator.serviceWorker.addEventListener('controllerchange',function(){if(updateRequested)reloadOnce();});
+  ensureRegistration().then(function(reg){if(reg&&reg.update)return reg.update();}).catch(function(){});
+}
+if(checkBtn)checkBtn.addEventListener('click',function(){
+  setStatus('جارٍ التحقق من التحديثات…');
+  ensureRegistration().then(function(reg){
+    if(!reg){setStatus('أنت على أحدث إصدار');return null;}
+    var done=function(){
+      if(reg.waiting&&hadController){showUpdate(reg.waiting);return;}
+      if(reg.installing&&hadController){watchInstalling(reg);setStatus('جارٍ التحقق من التحديثات…');return;}
+      setStatus('أنت على أحدث إصدار');
+    };
+    if(reg.update)return reg.update().then(done).catch(function(){setStatus('تعذّر التحقق من التحديثات');});
+    done();return null;
+  }).catch(function(){setStatus('تعذّر التحقق من التحديثات');});
+});
+if(updateBtn)updateBtn.addEventListener('click',function(){
+  updateRequested=true;
+  var worker=waitingWorker||(registrationRef&&registrationRef.waiting);
+  if(worker&&worker.postMessage){worker.postMessage({type:'SKIP_WAITING'});setTimeout(reloadOnce,900);}
+  else reloadOnce();
+});
+})();
+</script>
 </body>
 </html>
